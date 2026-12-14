@@ -62,6 +62,13 @@ label{color:var(--muted)}
 <div class="stat">ديون اليوم<strong id="homeTodayDebt">0 $</strong></div>
 </div>
 </div>
+<div class="panel">
+<h3>النسخ الاحتياطي</h3>
+<p class="muted">نزّل نسخة من المخزون والمبيعات قبل أي تحديث، واحتفظ بالملف بمكان آمن.</p>
+<button onclick="backupData()">تنزيل نسخة احتياطية الآن</button>
+<label style="display:block;margin-top:15px">استعادة نسخة احتياطية محفوظة</label>
+<input type="file" id="restoreFile" accept="application/json,.json" onchange="restoreBackup(event)">
+</div>
 </section>
 
 <section id="stock" class="hidden">
@@ -73,7 +80,7 @@ label{color:var(--muted)}
 <div class="panel">
 <label>الشركة</label><select id="brand"><option>Alfa</option><option>Touch</option></select>
 <label>اسم الكرت</label><input id="name" placeholder="مثلاً Alfa 4.5$">
-<p class="muted">صورة الكرت تظهر تلقائياً للفئات المدعومة. ويمكنك متابعة إضافة الكرت حتى لو لم تتوفر له صورة تلقائية.</p>
+<p class="muted">تظهر صورة تلقائية للفئات المعروفة، وإذا لم تتوفر الصورة الأصلية تظهر بطاقة تعريفية بديلة.</p>
 <label>سعر الشراء بالدولار</label><input id="buy" type="number" min="0" step="0.01">
 <label>سعر البيع بالدولار</label><input id="sell" type="number" min="0" step="0.01">
 <label>الكمية</label><input id="qty" type="number" min="0" step="1">
@@ -94,8 +101,8 @@ label{color:var(--muted)}
 <option value="cash">نقدي بالكامل</option><option value="partial">دفعة جزئية والباقي دين</option><option value="debt">دين بالكامل</option>
 </select>
 <label>عملة المقبوض</label>
-<select id="currency" onchange="currencyInfo()"><option value="USD">دولار أمريكي</option><option value="LBP">ليرة لبنانية</option></select>
-<label>سعر صرف الدولار (ليرة)</label><input id="rate" type="number" min="1" value="89500">
+<select id="currency" onchange="currencyInfo()"><option value="LBP" selected>ليرة لبنانية</option><option value="USD">دولار أمريكي</option></select>
+<label>سعر صرف الدولار (ليرة)</label><input id="rate" type="number" min="1" step="1" value="89500" oninput="updateSalePreview()">
 <label>المبلغ المقبوض</label><input id="paid" type="number" min="0" step="0.01" placeholder="المبلغ المقبوض" oninput="updateSalePreview()">
 <div id="conversion" style="color:var(--gold);margin:10px 0"></div>
 <div id="debtPreview" class="muted"></div>
@@ -149,21 +156,44 @@ function persist(){
  localStorage.setItem('alfa2_products',JSON.stringify(db));
  localStorage.setItem('alfa2_sales',JSON.stringify(sales));
 }
-function safeImage(image){return typeof image==='string'&&(image.startsWith('data:image/')||image.startsWith('https://'))?image:'';}
-function automaticImage(brand,name){
- const text=String(name||'').toLowerCase().replace(',','.');
+function safeImage(image){
+ return typeof image==='string'&&(image.startsWith('data:image/')||image.startsWith('https://'))?image:'';
+}
+function normalizeDigits(value){
+ return String(value||'').replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).replace(/٫/g,'.').replace(/,/g,'.');
+}
+function denomination(brand,name){
+ const text=normalizeDigits(name).toLowerCase().replace(/,/g,'.');
  const isTouch=String(brand||'').toLowerCase().includes('touch');
- const amounts=(text.match(/\\d+(?:\\.\\d+)?/g)||[]).map(Number);
- const has=(n)=>amounts.some(v=>Math.abs(v-n)<0.0001);
- if(!isTouch && has(4.5)) return 'https://cdn.lebanon24.com/uploadImages/DocumentImages/Doc-P-968088-637924741906101696.JPG';
- if(!isTouch && has(7.5)) return 'https://clickomart.imgix.net/files/1662472190487_image.jpg?auto=enhance%2Cformat&sharp=30&trim=auto&trim-sd=2%7D';
- if(isTouch && has(4.5)) return 'https://clickomart.imgix.net/files/1657112204515_image.jpg?auto=enhance%2Cformat&sharp=30&trim=auto&trim-sd=2%7D';
- if(isTouch && has(7.58)) return 'https://clickomart.imgix.net/files/1657112223214_image.jpg?auto=enhance%2Cformat&sharp=30&trim=auto&trim-sd=2%7D';
+ const amounts=(text.match(/\d+(?:\.\d+)?/g)||[]).map(Number);
+ const has=n=>amounts.some(v=>Math.abs(v-n)<0.0001);
+ if(!isTouch&&has(4.5))return '4.5';
+ if(!isTouch&&has(7.5))return '7.5';
+ if(isTouch&&has(4.5))return '4.5';
+ if(isTouch&&has(7.58))return '7.58';
+ return amounts.length?String(amounts[0]):'';
+}
+function automaticImage(brand,name){
+ const d=denomination(brand,name);
+ const isTouch=String(brand||'').toLowerCase().includes('touch');
+ if(!isTouch&&d==='4.5')return 'https://cdn.lebanon24.com/uploadImages/DocumentImages/Doc-P-968088-637924741906101696.JPG';
+ if(!isTouch&&d==='7.5')return 'https://clickomart.imgix.net/files/1662472190487_image.jpg?auto=enhance%2Cformat&sharp=30&trim=auto&trim-sd=2%7D';
+ if(isTouch&&d==='4.5')return 'https://clickomart.imgix.net/files/1657112204515_image.jpg?auto=enhance%2Cformat&sharp=30&trim=auto&trim-sd=2%7D';
+ if(isTouch&&d==='7.58')return 'https://clickomart.imgix.net/files/1657112223214_image.jpg?auto=enhance%2Cformat&sharp=30&trim=auto&trim-sd=2%7D';
  return '';
 }
-function imageFor(item){return safeImage(item.image)||automaticImage(item.brand,item.name);}
-function imageHTML(item){let src=imageFor(item);return src?`<img class="product-image" src="${src}" alt="صورة ${escapeHTML(item.brand+' '+item.name)}" onerror="this.style.display='none'">`:'';}
-function showImagePreview(image){}
+function fallbackCardImage(item){
+ const brand=String(item.brand||'Card').replace(/[<>&"]/g,'');
+ const denom=denomination(item.brand,item.name)||String(item.name||'').slice(0,18);
+ const color=String(item.brand||'').toLowerCase().includes('touch')?'#1267a5':'#b52332';
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="360" height="240" viewBox="0 0 360 240"><rect width="360" height="240" rx="24" fill="#f5f7fb"/><rect x="12" y="12" width="336" height="216" rx="20" fill="${color}"/><path d="M25 175 Q180 95 335 175 L335 215 Q180 150 25 215Z" fill="#ffffff" opacity=".13"/><text x="180" y="82" font-family="Arial" font-size="38" font-weight="bold" text-anchor="middle" fill="#fff">${brand}</text><text x="180" y="155" font-family="Arial" font-size="48" font-weight="bold" text-anchor="middle" fill="#fff">${denom}</text><text x="180" y="190" font-family="Arial" font-size="16" text-anchor="middle" fill="#fff">RECHARGE CARD</text></svg>`;
+ return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg);
+}
+function imageFor(item){return safeImage(item.image)||automaticImage(item.brand,item.name)||fallbackCardImage(item);}
+function imageHTML(item){
+ const src=imageFor(item),fallback=fallbackCardImage(item);
+ return `<img class="product-image" src="${src}" alt="صورة ${escapeHTML(item.brand+' '+item.name)}" onerror="this.onerror=null;this.src='${fallback}'">`;
+}
 function show(page){
  ['home','stock','add','sales','history'].forEach(id=>document.getElementById(id).classList.toggle('hidden',id!==page));
  if(page==='stock')render();
@@ -202,11 +232,11 @@ function render(){
  <div class="actions"><button onclick="editProduct(${Number(p.id)})">تعديل</button><button class="danger" onclick="deleteProduct(${Number(p.id)})">حذف</button></div></div>`).join('')||'<p>لا توجد كروت حالياً.</p>';
 }
 function stats(){
- document.getElementById('count').textContent=db.length;
- document.getElementById('quantity').textContent=db.reduce((s,p)=>s+Number(p.qty||0),0);
- document.getElementById('cost').textContent=db.reduce((s,p)=>s+Number(p.buy||0)*Number(p.qty||0),0).toFixed(2)+' $';
- document.getElementById('salesCount').textContent=sales.length;
- let today=periodSales('day'),tmonth=periodSales('month');
+ setText('count',db.length);
+ setText('quantity',db.reduce((s,p)=>s+Number(p.qty||0),0));
+ setText('cost',db.reduce((s,p)=>s+Number(p.buy||0)*Number(p.qty||0),0).toFixed(2)+' $');
+ setText('salesCount',sales.length);
+ let today=periodSales('day');
  setText('homeTodaySales',sum(today,'totalUSD').toFixed(2)+' $');
  setText('homeTodayProfit',sum(today,'profit').toFixed(2)+' $');
  setText('homeTodayReceived',sum(today,'receivedUSD').toFixed(2)+' $');
@@ -228,8 +258,7 @@ function currencyInfo(){
  updateSalePreview();
 }
 function paymentTypeInfo(){
- let type=document.getElementById('paymentType').value;
- let paid=document.getElementById('paid');
+ let type=document.getElementById('paymentType').value,paid=document.getElementById('paid');
  if(type==='debt'){paid.value='0';paid.disabled=true;}
  else{paid.disabled=false;if(type==='cash')fillFullPayment();}
  currencyInfo();
@@ -249,7 +278,7 @@ function updateSalePreview(){
  if(document.getElementById('paymentType').value==='cash'&&document.activeElement!==document.getElementById('paid'))fillFullPayment();
  let paid=Number(document.getElementById('paid').value)||0;
  let paidUSD=currency==='USD'?paid:(rate>0?paid/rate:0);
- setText('conversion',currency==='LBP'?'المقبوض يعادل: '+paidUSD.toFixed(2)+' $':'المقبوض: '+paidUSD.toFixed(2)+' $');
+ setText('conversion','المبلغ المدخل: '+paid.toLocaleString('en-US')+(currency==='LBP'?' ل.ل':' $')+' — يعادل: '+paidUSD.toFixed(2)+' $');
  setText('debtPreview','المتبقي دين: '+Math.max(0,total-paidUSD).toFixed(2)+' $');
 }
 function makeSale(){
@@ -267,14 +296,14 @@ function makeSale(){
  if(type==='cash'&&receivedUSD+0.01<totalUSD){alert('المبلغ غير كامل. اختر دفعة جزئية إذا بقي جزء دين.');return;}
  if(type==='debt'&&!customer){alert('أدخل اسم الزبون لتسجيل الدين باسمه.');return;}
  let debtUSD=Math.max(0,totalUSD-receivedUSD);
- if(type==='partial'&&debtUSD>0&&!customer){alert('أدخل اسم الزبون لتسجيل المبلغ المتبقي ديناً.');return;}
- if(type==='partial'&&debtUSD<=0.01){type='cash';}
+ if(type==='partial'&&debtUSD>0.01&&!customer){alert('أدخل اسم الزبون لتسجيل المبلغ المتبقي ديناً.');return;}
+ if(type==='partial'&&debtUSD<=0.01)type='cash';
  if(!confirm('تأكيد تسجيل عملية البيع؟'))return;
  p.qty-=qty;
  let now=new Date();
  sales.unshift({
   id:Date.now(),product:p.name,brand:p.brand,image:imageFor(p),qty,unitPrice:Number(p.sell),
-  totalUSD,received:paid, currency,rate:currency==='LBP'?rate:1,receivedUSD,
+  totalUSD,received:paid,currency,rate:currency==='LBP'?rate:1,receivedUSD,
   debtUSD,customer:customer||'زبون نقدي',paymentType:type,profit:(Number(p.sell)-Number(p.buy))*qty,
   timestamp:now.toISOString(),dayKey:localDayKey(now),monthKey:localMonthKey(now),
   date:now.toLocaleString('ar-LB')
@@ -294,11 +323,10 @@ function sum(arr,key){return arr.reduce((s,x)=>s+Number(x[key]||0),0);}
 function renderHistory(){
  let today=periodSales('day'),month=periodSales('month');
  let totalSales=sales.reduce((s,x)=>s+Number(x.totalUSD??x.receivedUSD??0),0);
- let totalDebt=sum(sales,'debtUSD');
  setText('totalSales',totalSales.toFixed(2)+' $');
  setText('totalUSD',sum(sales,'receivedUSD').toFixed(2)+' $');
  setText('totalProfit',sum(sales,'profit').toFixed(2)+' $');
- setText('totalDebt',totalDebt.toFixed(2)+' $');
+ setText('totalDebt',sum(sales,'debtUSD').toFixed(2)+' $');
  setText('daySales',sum(today,'totalUSD').toFixed(2)+' $');setText('dayProfit',sum(today,'profit').toFixed(2)+' $');
  setText('dayReceived',sum(today,'receivedUSD').toFixed(2)+' $');setText('dayDebt',sum(today,'debtUSD').toFixed(2)+' $');
  setText('monthSales',sum(month,'totalUSD').toFixed(2)+' $');setText('monthProfit',sum(month,'profit').toFixed(2)+' $');
@@ -309,13 +337,34 @@ function renderHistory(){
  document.getElementById('customerDebts').innerHTML=names.length?names.map(n=>`<div class="product"><strong>${escapeHTML(n)}</strong><p class="bad">الرصيد المستحق: ${debts[n].toFixed(2)} $</p></div>`).join(''):'<p class="good">لا توجد ديون مسجلة.</p>';
  document.getElementById('salesList').innerHTML=sales.map(x=>{
   let total=Number(x.totalUSD??x.receivedUSD??0),debt=Number(x.debtUSD||0);
-  return `<div class="product">${x.image?`<img class="product-image" src="${safeImage(x.image)}" alt="صورة الكرت" onerror="this.style.display='none'">`:''}
+  return `<div class="product">${x.image?`<img class="product-image" src="${safeImage(x.image)||fallbackCardImage(x)}" alt="صورة الكرت" onerror="this.onerror=null;this.src='${fallbackCardImage(x)}'">`:''}
   <h3>${escapeHTML(x.brand)} - ${escapeHTML(x.product)}</h3>
   <p>الزبون: ${escapeHTML(x.customer||'غير مسجل')}</p><p>الكمية: ${x.qty}</p>
   <p>قيمة البيع: ${total.toFixed(2)} $</p><p>المقبوض: ${Number(x.receivedUSD||0).toFixed(2)} $</p>
   <p>المتبقي دين: ${debt.toFixed(2)} $</p><p>الربح: ${Number(x.profit||0).toFixed(2)} $</p>
   <small>${escapeHTML(x.date||'')}</small></div>`;
  }).join('')||'<p>لا توجد مبيعات بعد.</p>';
+}
+function backupData(){
+ const data={app:'AlfaTouchPro 2',version:1,createdAt:new Date().toISOString(),products:db,sales:sales};
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='AlfaTouchPro2-backup-'+localDayKey(new Date())+'.json';
+ document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+}
+function restoreBackup(event){
+ const file=event.target.files&&event.target.files[0];if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const data=JSON.parse(reader.result);
+   if(!data||!Array.isArray(data.products)||!Array.isArray(data.sales))throw new Error('invalid');
+   if(!confirm('استعادة النسخة ستستبدل بيانات المخزون والمبيعات الحالية. هل أنت متأكد؟')){event.target.value='';return;}
+   db=data.products;sales=data.sales;persist();alert('تمت استعادة النسخة الاحتياطية بنجاح.');location.reload();
+  }catch(e){alert('ملف النسخة الاحتياطية غير صالح. لم يتم تغيير أي بيانات.');}
+  event.target.value='';
+ };
+ reader.readAsText(file);
 }
 stats();
 </script>
