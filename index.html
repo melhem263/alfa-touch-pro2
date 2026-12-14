@@ -57,3 +57,47 @@ function backupData(){const data={app:'AlfaTouchPro 2',version:2,createdAt:new D
 function restoreBackup(event){const file=event.target.files&&event.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const data=JSON.parse(reader.result);if(!data||!Array.isArray(data.products)||!Array.isArray(data.sales))throw new Error('invalid');if(!confirm('Restoring this backup will replace current stock and sales data. Continue?')){event.target.value='';return;}db=data.products;sales=data.sales;customers=Array.isArray(data.customers)?data.customers:[];persist();alert('Backup restored successfully.');location.reload();}catch(e){alert('Invalid backup file. No data was changed.');}event.target.value='';};reader.readAsText(file);}
 purchaseCurrencyInfo();sellingCurrencyInfo();stats();
 </script></body></html>
+HTML
+<section id="sales" class="section">
+  function saleCurrencyOf(x){return x.saleCurrency==='LBP'?'LBP':'USD';}
+function saleOriginalAmount(x){
+  if(x.totalOriginal!==undefined&&x.totalOriginal!==null)
+    return Number(x.totalOriginal)||0;
+  return Number(x.totalUSD??x.receivedUSD??0)||0;
+}
+function salesByCurrency(arr){
+  let lbp=0,usd=0;
+  arr.forEach(x=>{
+    let amount=saleOriginalAmount(x);
+    if(saleCurrencyOf(x)==='LBP') lbp+=amount;
+    else usd+=amount;
+  });
+  return {lbp,usd};
+}
+function salesByCurrencyText(arr){
+  let v=salesByCurrency(arr);
+  return v.lbp.toLocaleString('en-US',{maximumFractionDigits:0})+
+    ' LBP | '+v.usd.toFixed(2)+' USD';
+}
+
+function stats(){
+  const today=sales.filter(x=>x.dayKey===localDayKey(new Date()));
+  document.getElementById('homeTodaySales').textContent=salesByCurrencyText(today);
+}
+
+function renderHistory(){
+  const all=sales;
+  const today=sales.filter(x=>x.dayKey===localDayKey(new Date()));
+  const month=sales.filter(x=>x.monthKey===localMonthKey(new Date()));
+
+  document.getElementById('totalSales').textContent=salesByCurrencyText(all);
+  document.getElementById('daySales').textContent=salesByCurrencyText(today);
+  document.getElementById('monthSales').textContent=salesByCurrencyText(month);
+}
+
+/* Keep the remaining functions from the original Part 3 here:
+   customers, sales, payments, history, backup and restore.
+*/
+</script>
+</body>
+</html>
