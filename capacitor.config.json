@@ -1,0 +1,8 @@
+{
+  "appId": "com.alfatouchpro.app",
+  "appName": "AlfaTouchPro 2",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
