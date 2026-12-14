@@ -5,17 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101827">
 <title>AlfaTouchPro 2</title>
-
 <style>
 :root{
---bg:#101827;
---panel:#1c293c;
---card:#24344b;
---gold:#e5b85c;
---white:#fff;
---muted:#aab6c8;
---green:#36c98a;
---red:#ef7777;
+--bg:#101827;--panel:#1c293c;--card:#24344b;
+--gold:#e5b85c;--white:#fff;--muted:#aab6c8;
+--green:#36c98a;--red:#ef7777;
 }
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial;background:var(--bg);color:var(--white)}
@@ -25,37 +19,38 @@ header p{color:var(--muted)}
 main{padding:16px;max-width:900px;margin:auto}
 nav{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
 button{border:0;border-radius:9px;padding:12px;background:var(--gold);color:#172438;font-weight:bold;cursor:pointer}
-nav button{flex:1;min-width:100px}
+nav button{flex:1;min-width:90px}
 .panel{background:var(--panel);padding:16px;border-radius:14px;margin-bottom:15px}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .stat{background:var(--card);padding:15px;border-radius:12px}
-.stat strong{display:block;color:var(--gold);font-size:22px;margin-top:8px}
+.stat strong{display:block;color:var(--gold);font-size:20px;margin-top:8px}
 input,select{width:100%;padding:12px;margin:7px 0 14px;border-radius:8px;border:1px solid #43536a;background:#101827;color:white}
 label{color:var(--muted)}
 .product{background:var(--card);padding:15px;border-radius:12px;margin:10px 0}
-.product h3{color:var(--gold);margin-top:0}
+.product h3{color:var(--gold)}
 .actions{display:flex;gap:8px;flex-wrap:wrap}
 .danger{background:var(--red)}
 .secondary{background:#53657d;color:white}
 .hidden{display:none}
 small{color:var(--muted)}
 footer{text-align:center;color:var(--muted);padding:20px}
+hr{border-color:#43536a}
 </style>
 </head>
-
 <body>
 
 <header>
 <h1>AlfaTouchPro 2</h1>
-<p>نظام إدارة كروت Alfa و Touch</p>
+<p>نظام إدارة مبيعات كروت Alfa و Touch</p>
 </header>
 
 <main>
-
 <nav>
 <button onclick="show('home')">الرئيسية</button>
 <button onclick="show('stock')">المخزون</button>
 <button onclick="show('add')">إضافة كرت</button>
+<button onclick="show('sales')">المبيعات</button>
+<button onclick="show('history')">السجل</button>
 </nav>
 
 <div id="home">
@@ -63,12 +58,12 @@ footer{text-align:center;color:var(--muted);padding:20px}
 <div class="stats">
 <div class="stat">عدد الأصناف<strong id="count">0</strong></div>
 <div class="stat">إجمالي الكمية<strong id="quantity">0</strong></div>
-<div class="stat">قيمة الشراء<strong id="cost">0.00 $</strong></div>
-<div class="stat">قيمة البيع<strong id="sale">0.00 $</strong></div>
+<div class="stat">قيمة المخزون<strong id="cost">0 $</strong></div>
+<div class="stat">عدد المبيعات<strong id="salesCount">0</strong></div>
 </div>
-<div class="panel" style="margin-top:15px">
+<div class="panel">
 <h3 style="color:var(--gold)">مرحباً بك</h3>
-<p>إدارة مخزون كروت Alfa و Touch من مكان واحد.</p>
+<p>إدارة مبيعات ومخزون Alfa وTouch.</p>
 </div>
 </div>
 
@@ -82,26 +77,54 @@ footer{text-align:center;color:var(--muted);padding:20px}
 <h2>إضافة كرت جديد</h2>
 <div class="panel">
 <label>الشركة</label>
-<select id="brand">
-<option>Alfa</option>
-<option>Touch</option>
-</select>
-
+<select id="brand"><option>Alfa</option><option>Touch</option></select>
 <label>اسم الكرت</label>
 <input id="name" placeholder="مثلاً Alfa 4.5$">
-
 <label>سعر الشراء بالدولار</label>
-<input id="buy" type="number" step="0.01" min="0">
-
+<input id="buy" type="number" min="0" step="0.01">
 <label>سعر البيع بالدولار</label>
-<input id="sell" type="number" step="0.01" min="0">
-
+<input id="sell" type="number" min="0" step="0.01">
 <label>الكمية</label>
 <input id="qty" type="number" min="0" step="1">
-
 <button onclick="saveProduct()">حفظ الكرت</button>
 <button class="secondary" onclick="resetForm()">إلغاء</button>
 </div>
+</div>
+
+<div id="sales" class="hidden">
+<h2>تسجيل عملية بيع</h2>
+<div class="panel">
+<label>اختر الكرت</label>
+<select id="saleProduct" onchange="saleInfo()"></select>
+<div id="saleDetails"></div>
+
+<label>الكمية المباعة</label>
+<input id="saleQty" type="number" min="1" step="1" value="1">
+
+<label>طريقة الدفع</label>
+<select id="currency" onchange="currencyInfo()">
+<option value="USD">دولار أمريكي</option>
+<option value="LBP">ليرة لبنانية</option>
+</select>
+
+<label>سعر صرف الدولار (ليرة)</label>
+<input id="rate" type="number" min="1" value="89500">
+
+<label>المبلغ المقبوض</label>
+<input id="paid" type="number" min="0" step="0.01">
+
+<div id="conversion" style="color:var(--gold);margin:10px 0"></div>
+<button onclick="makeSale()">تأكيد البيع</button>
+</div>
+</div>
+
+<div id="history" class="hidden">
+<h2>سجل المبيعات</h2>
+<div class="stats">
+<div class="stat">إجمالي المقبوض بالدولار<strong id="totalUSD">0 $</strong></div>
+<div class="stat">إجمالي الأرباح<strong id="totalProfit">0 $</strong></div>
+</div>
+<div id="salesList"></div>
 </div>
 
 </main>
@@ -110,25 +133,27 @@ footer{text-align:center;color:var(--muted);padding:20px}
 
 <script>
 let db=JSON.parse(localStorage.getItem('alfa2_products')||'[]');
+let sales=JSON.parse(localStorage.getItem('alfa2_sales')||'[]');
 let editId=null;
 
 function persist(){
 localStorage.setItem('alfa2_products',JSON.stringify(db));
+localStorage.setItem('alfa2_sales',JSON.stringify(sales));
 }
 
 function show(page){
-['home','stock','add'].forEach(id=>{
+['home','stock','add','sales','history'].forEach(id=>{
 document.getElementById(id).classList.toggle('hidden',id!==page);
 });
 if(page==='stock')render();
 if(page==='home')stats();
+if(page==='sales')prepareSale();
+if(page==='history')renderHistory();
 }
 
 function resetForm(){
 editId=null;
-['name','buy','sell','qty'].forEach(id=>{
-document.getElementById(id).value='';
-});
+['name','buy','sell','qty'].forEach(id=>document.getElementById(id).value='');
 document.getElementById('brand').value='Alfa';
 }
 
@@ -144,27 +169,17 @@ document.getElementById('sell').value===''||
 document.getElementById('qty').value===''||
 !Number.isFinite(buy)||!Number.isFinite(sell)||
 !Number.isInteger(qty)||buy<0||sell<0||qty<0){
-alert('يرجى إدخال جميع البيانات بشكل صحيح');
+alert('يرجى إدخال البيانات بشكل صحيح');
 return;
 }
 
 if(editId!==null){
 let p=db.find(x=>x.id===editId);
-if(p){
-p.name=name;p.brand=brand;
-p.buy=buy;p.sell=sell;p.qty=qty;
-}
+if(p){p.name=name;p.brand=brand;p.buy=buy;p.sell=sell;p.qty=qty;}
 }else{
-db.push({
-id:Date.now(),
-name,brand,buy,sell,qty
-});
+db.push({id:Date.now(),name,brand,buy,sell,qty});
 }
-
-persist();
-resetForm();
-stats();
-show('stock');
+persist();resetForm();stats();show('stock');
 }
 
 function editProduct(id){
@@ -182,27 +197,7 @@ show('add');
 function deleteProduct(id){
 if(!confirm('هل تريد حذف هذا الكرت؟'))return;
 db=db.filter(p=>p.id!==id);
-persist();
-render();
-stats();
-}
-
-function render(){
-let q=document.getElementById('search').value.toLowerCase();
-let items=db.filter(p=>(p.name+' '+p.brand).toLowerCase().includes(q));
-document.getElementById('products').innerHTML=items.map(p=>`
-<div class="product">
-<h3>${escapeHTML(p.brand)} - ${escapeHTML(p.name)}</h3>
-<p>سعر الشراء: ${p.buy.toFixed(2)} $</p>
-<p>سعر البيع: ${p.sell.toFixed(2)} $</p>
-<p>الكمية: ${p.qty}</p>
-<p>الربح المتوقع للوحدة: ${(p.sell-p.buy).toFixed(2)} $</p>
-<div class="actions">
-<button onclick="editProduct(${p.id})">تعديل</button>
-<button class="danger" onclick="deleteProduct(${p.id})">حذف</button>
-</div>
-</div>
-`).join('')||'<p>لا توجد كروت حالياً.</p>';
+persist();render();stats();
 }
 
 function escapeHTML(s){
@@ -212,15 +207,122 @@ return String(s).replace(/[&<>"']/g,c=>({
 }[c]));
 }
 
+function render(){
+let q=document.getElementById('search').value.toLowerCase();
+let items=db.filter(p=>(p.name+' '+p.brand).toLowerCase().includes(q));
+document.getElementById('products').innerHTML=items.map(p=>`
+<div class="product">
+<h3>${escapeHTML(p.brand)} - ${escapeHTML(p.name)}</h3>
+<p>شراء: ${p.buy.toFixed(2)} $</p>
+<p>بيع: ${p.sell.toFixed(2)} $</p>
+<p>الكمية: ${p.qty}</p>
+<p>ربح الوحدة: ${(p.sell-p.buy).toFixed(2)} $</p>
+<div class="actions">
+<button onclick="editProduct(${p.id})">تعديل</button>
+<button class="danger" onclick="deleteProduct(${p.id})">حذف</button>
+</div>
+</div>`).join('')||'<p>لا توجد كروت حالياً.</p>';
+}
+
 function stats(){
 document.getElementById('count').textContent=db.length;
 document.getElementById('quantity').textContent=db.reduce((s,p)=>s+p.qty,0);
 document.getElementById('cost').textContent=db.reduce((s,p)=>s+p.buy*p.qty,0).toFixed(2)+' $';
-document.getElementById('sale').textContent=db.reduce((s,p)=>s+p.sell*p.qty,0).toFixed(2)+' $';
+document.getElementById('salesCount').textContent=sales.length;
+}
+
+function prepareSale(){
+let select=document.getElementById('saleProduct');
+select.innerHTML=db.map(p=>
+`<option value="${p.id}">${escapeHTML(p.brand)} - ${escapeHTML(p.name)} (متوفر: ${p.qty})</option>`
+).join('');
+saleInfo();
+currencyInfo();
+}
+
+function saleInfo(){
+let p=db.find(x=>x.id===Number(document.getElementById('saleProduct').value));
+document.getElementById('saleDetails').innerHTML=p?
+`<p style="color:var(--gold)">سعر البيع: ${p.sell.toFixed(2)} $ | المتوفر: ${p.qty}</p>`:
+'<p>لا يوجد كرت في المخزون.</p>';
+}
+
+function currencyInfo(){
+let c=document.getElementById('currency').value;
+document.getElementById('rate').disabled=c==='USD';
+document.getElementById('conversion').textContent=
+c==='USD'?'أدخل المبلغ المقبوض بالدولار.':'أدخل المبلغ المقبوض بالليرة اللبنانية. سيتم تحويله إلى الدولار حسب سعر الصرف.';
+}
+
+function makeSale(){
+let p=db.find(x=>x.id===Number(document.getElementById('saleProduct').value));
+let qty=Number(document.getElementById('saleQty').value);
+let currency=document.getElementById('currency').value;
+let paid=Number(document.getElementById('paid').value);
+let rate=Number(document.getElementById('rate').value);
+
+if(!p){alert('لا يوجد كرت مختار');return;}
+if(!Number.isInteger(qty)||qty<1||qty>p.qty){
+alert('الكمية غير صحيحة أو غير متوفرة');return;
+}
+if(!Number.isFinite(paid)||paid<=0){
+alert('أدخل المبلغ المقبوض');return;
+}
+if(currency==='LBP'&&(!Number.isFinite(rate)||rate<=0)){
+alert('أدخل سعر صرف صحيح');return;
+}
+
+let receivedUSD=currency==='USD'?paid:paid/rate;
+let expected=p.sell*qty;
+let profit=(p.sell-p.buy)*qty;
+
+if(receivedUSD<=0){
+alert('المبلغ المقبوض غير صحيح');return;
+}
+
+if(!confirm('تأكيد تسجيل عملية البيع؟'))return;
+
+p.qty-=qty;
+sales.unshift({
+id:Date.now(),
+product:p.name,
+brand:p.brand,
+qty,
+unitPrice:p.sell,
+received:paid,
+currency,
+rate:currency==='LBP'?rate:1,
+receivedUSD,
+profit,
+date:new Date().toLocaleString('ar-LB')
+});
+
+persist();
+document.getElementById('saleQty').value=1;
+document.getElementById('paid').value='';
+stats();
+alert('تم تسجيل البيع وتحديث المخزون بنجاح');
+show('history');
+}
+
+function renderHistory(){
+document.getElementById('totalUSD').textContent=
+sales.reduce((s,x)=>s+x.receivedUSD,0).toFixed(2)+' $';
+document.getElementById('totalProfit').textContent=
+sales.reduce((s,x)=>s+x.profit,0).toFixed(2)+' $';
+
+document.getElementById('salesList').innerHTML=sales.map(x=>`
+<div class="product">
+<h3>${escapeHTML(x.brand)} - ${escapeHTML(x.product)}</h3>
+<p>الكمية: ${x.qty}</p>
+<p>المقبوض: ${x.received.toLocaleString()} ${x.currency==='USD'?'$':'ل.ل'}</p>
+<p>ما يعادل: ${x.receivedUSD.toFixed(2)} $</p>
+<p>الربح المحسوب: ${x.profit.toFixed(2)} $</p>
+<small>${escapeHTML(x.date)}</small>
+</div>`).join('')||'<p>لا توجد مبيعات بعد.</p>';
 }
 
 stats();
 </script>
-
 </body>
 </html>
