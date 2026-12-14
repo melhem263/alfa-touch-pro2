@@ -15,59 +15,31 @@
 --white:#fff;
 --muted:#aab6c8;
 --green:#36c98a;
+--red:#ef7777;
 }
 *{box-sizing:border-box}
-body{
-margin:0;
-font-family:Arial,sans-serif;
-background:var(--bg);
-color:var(--white);
-}
-header{
-padding:25px 18px;
-background:#172438;
-border-bottom:2px solid var(--gold);
-}
-h1{margin:0;color:var(--gold);font-size:25px}
-header p{color:var(--muted);margin-bottom:0}
-main{padding:18px;max-width:850px;margin:auto}
-.grid{
-display:grid;
-grid-template-columns:repeat(2,1fr);
-gap:12px;
-}
-.card{
-background:var(--panel);
-padding:20px 12px;
-border-radius:14px;
-border:1px solid #34465e;
-text-align:center;
-}
-.card h3{color:var(--gold);margin-top:0}
-.card p{color:var(--muted)}
-button{
-background:var(--gold);
-color:#172438;
-border:0;
-padding:12px 18px;
-border-radius:9px;
-font-weight:bold;
-cursor:pointer;
-}
-section{
-background:var(--panel);
-padding:18px;
-margin-top:18px;
-border-radius:14px;
-}
-footer{
-text-align:center;
-padding:25px;
-color:var(--muted);
-}
-@media(max-width:400px){
-.grid{grid-template-columns:1fr}
-}
+body{margin:0;font-family:Arial;background:var(--bg);color:var(--white)}
+header{padding:22px;background:#172438;border-bottom:2px solid var(--gold)}
+h1{margin:0;color:var(--gold)}
+header p{color:var(--muted)}
+main{padding:16px;max-width:900px;margin:auto}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+button{border:0;border-radius:9px;padding:12px;background:var(--gold);color:#172438;font-weight:bold;cursor:pointer}
+nav button{flex:1;min-width:100px}
+.panel{background:var(--panel);padding:16px;border-radius:14px;margin-bottom:15px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:var(--card);padding:15px;border-radius:12px}
+.stat strong{display:block;color:var(--gold);font-size:22px;margin-top:8px}
+input,select{width:100%;padding:12px;margin:7px 0 14px;border-radius:8px;border:1px solid #43536a;background:#101827;color:white}
+label{color:var(--muted)}
+.product{background:var(--card);padding:15px;border-radius:12px;margin:10px 0}
+.product h3{color:var(--gold);margin-top:0}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.danger{background:var(--red)}
+.secondary{background:#53657d;color:white}
+.hidden{display:none}
+small{color:var(--muted)}
+footer{text-align:center;color:var(--muted);padding:20px}
 </style>
 </head>
 
@@ -75,53 +47,180 @@ color:var(--muted);
 
 <header>
 <h1>AlfaTouchPro 2</h1>
-<p>نظام إدارة مبيعات كروت Alfa و Touch</p>
+<p>نظام إدارة كروت Alfa و Touch</p>
 </header>
 
 <main>
+
+<nav>
+<button onclick="show('home')">الرئيسية</button>
+<button onclick="show('stock')">المخزون</button>
+<button onclick="show('add')">إضافة كرت</button>
+</nav>
+
+<div id="home">
 <h2>لوحة التحكم</h2>
-
-<div class="grid">
-
-<div class="card">
-<h3>المبيعات</h3>
-<p>إدارة جميع المبيعات</p>
-<button onclick="alert('قريباً')">فتح</button>
+<div class="stats">
+<div class="stat">عدد الأصناف<strong id="count">0</strong></div>
+<div class="stat">إجمالي الكمية<strong id="quantity">0</strong></div>
+<div class="stat">قيمة الشراء<strong id="cost">0.00 $</strong></div>
+<div class="stat">قيمة البيع<strong id="sale">0.00 $</strong></div>
+</div>
+<div class="panel" style="margin-top:15px">
+<h3 style="color:var(--gold)">مرحباً بك</h3>
+<p>إدارة مخزون كروت Alfa و Touch من مكان واحد.</p>
+</div>
 </div>
 
-<div class="card">
-<h3>المشتريات</h3>
-<p>إدارة الكروت والمخزون</p>
-<button onclick="alert('قريباً')">فتح</button>
+<div id="stock" class="hidden">
+<h2>المخزون</h2>
+<input id="search" placeholder="ابحث عن كرت..." oninput="render()">
+<div id="products"></div>
 </div>
 
-<div class="card">
-<h3>الصندوق</h3>
-<p>الدولار والليرة اللبنانية</p>
-<button onclick="alert('قريباً')">فتح</button>
-</div>
+<div id="add" class="hidden">
+<h2>إضافة كرت جديد</h2>
+<div class="panel">
+<label>الشركة</label>
+<select id="brand">
+<option>Alfa</option>
+<option>Touch</option>
+</select>
 
-<div class="card">
-<h3>التقارير</h3>
-<p>الأرباح والحسابات</p>
-<button onclick="alert('قريباً')">فتح</button>
-</div>
+<label>اسم الكرت</label>
+<input id="name" placeholder="مثلاً Alfa 4.5$">
 
-</div>
+<label>سعر الشراء بالدولار</label>
+<input id="buy" type="number" step="0.01" min="0">
 
-<section>
-<h3 style="color:#e5b85c">إدارة البيانات</h3>
-<p>النسخ الاحتياطي واسترجاع البيانات</p>
-<button onclick="alert('سيتم تفعيل النسخ الاحتياطي')">
-النسخ الاحتياطي
-</button>
-</section>
+<label>سعر البيع بالدولار</label>
+<input id="sell" type="number" step="0.01" min="0">
+
+<label>الكمية</label>
+<input id="qty" type="number" min="0" step="1">
+
+<button onclick="saveProduct()">حفظ الكرت</button>
+<button class="secondary" onclick="resetForm()">إلغاء</button>
+</div>
+</div>
 
 </main>
 
-<footer>
-AlfaTouchPro 2 © 2026
-</footer>
+<footer>AlfaTouchPro 2 © 2026</footer>
+
+<script>
+let db=JSON.parse(localStorage.getItem('alfa2_products')||'[]');
+let editId=null;
+
+function persist(){
+localStorage.setItem('alfa2_products',JSON.stringify(db));
+}
+
+function show(page){
+['home','stock','add'].forEach(id=>{
+document.getElementById(id).classList.toggle('hidden',id!==page);
+});
+if(page==='stock')render();
+if(page==='home')stats();
+}
+
+function resetForm(){
+editId=null;
+['name','buy','sell','qty'].forEach(id=>{
+document.getElementById(id).value='';
+});
+document.getElementById('brand').value='Alfa';
+}
+
+function saveProduct(){
+let name=document.getElementById('name').value.trim();
+let brand=document.getElementById('brand').value;
+let buy=Number(document.getElementById('buy').value);
+let sell=Number(document.getElementById('sell').value);
+let qty=Number(document.getElementById('qty').value);
+
+if(!name||document.getElementById('buy').value===''||
+document.getElementById('sell').value===''||
+document.getElementById('qty').value===''||
+!Number.isFinite(buy)||!Number.isFinite(sell)||
+!Number.isInteger(qty)||buy<0||sell<0||qty<0){
+alert('يرجى إدخال جميع البيانات بشكل صحيح');
+return;
+}
+
+if(editId!==null){
+let p=db.find(x=>x.id===editId);
+if(p){
+p.name=name;p.brand=brand;
+p.buy=buy;p.sell=sell;p.qty=qty;
+}
+}else{
+db.push({
+id:Date.now(),
+name,brand,buy,sell,qty
+});
+}
+
+persist();
+resetForm();
+stats();
+show('stock');
+}
+
+function editProduct(id){
+let p=db.find(x=>x.id===id);
+if(!p)return;
+editId=id;
+document.getElementById('brand').value=p.brand;
+document.getElementById('name').value=p.name;
+document.getElementById('buy').value=p.buy;
+document.getElementById('sell').value=p.sell;
+document.getElementById('qty').value=p.qty;
+show('add');
+}
+
+function deleteProduct(id){
+if(!confirm('هل تريد حذف هذا الكرت؟'))return;
+db=db.filter(p=>p.id!==id);
+persist();
+render();
+stats();
+}
+
+function render(){
+let q=document.getElementById('search').value.toLowerCase();
+let items=db.filter(p=>(p.name+' '+p.brand).toLowerCase().includes(q));
+document.getElementById('products').innerHTML=items.map(p=>`
+<div class="product">
+<h3>${escapeHTML(p.brand)} - ${escapeHTML(p.name)}</h3>
+<p>سعر الشراء: ${p.buy.toFixed(2)} $</p>
+<p>سعر البيع: ${p.sell.toFixed(2)} $</p>
+<p>الكمية: ${p.qty}</p>
+<p>الربح المتوقع للوحدة: ${(p.sell-p.buy).toFixed(2)} $</p>
+<div class="actions">
+<button onclick="editProduct(${p.id})">تعديل</button>
+<button class="danger" onclick="deleteProduct(${p.id})">حذف</button>
+</div>
+</div>
+`).join('')||'<p>لا توجد كروت حالياً.</p>';
+}
+
+function escapeHTML(s){
+return String(s).replace(/[&<>"']/g,c=>({
+'&':'&amp;','<':'&lt;','>':'&gt;',
+'"':'&quot;',"'":'&#39;'
+}[c]));
+}
+
+function stats(){
+document.getElementById('count').textContent=db.length;
+document.getElementById('quantity').textContent=db.reduce((s,p)=>s+p.qty,0);
+document.getElementById('cost').textContent=db.reduce((s,p)=>s+p.buy*p.qty,0).toFixed(2)+' $';
+document.getElementById('sale').textContent=db.reduce((s,p)=>s+p.sell*p.qty,0).toFixed(2)+' $';
+}
+
+stats();
+</script>
 
 </body>
 </html>
