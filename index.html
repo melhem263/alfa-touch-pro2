@@ -1,398 +1,128 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101827">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827">
 <title>AlfaTouchPro 2</title>
 <style>
 :root{--bg:#101827;--panel:#1c293c;--card:#24344b;--gold:#e5b85c;--white:#fff;--muted:#aab6c8;--green:#36c98a;--red:#ef7777}
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--white);direction:ltr;text-align:left}
-header{padding:22px;background:#172438;border-bottom:2px solid var(--gold)}
-h1{margin:0;color:var(--gold)}header p{color:var(--muted);margin-bottom:0}
-main{padding:16px;max-width:1000px;margin:auto}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
-button{border:0;border-radius:9px;padding:11px 13px;background:var(--gold);color:#172438;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.5;cursor:not-allowed}
-nav button{flex:1;min-width:90px}
-.panel{background:var(--panel);padding:16px;border-radius:14px;margin-bottom:15px}
-.stats,.stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.stat{background:var(--card);padding:15px;border-radius:12px;min-width:0}
-.stat strong{display:block;color:var(--gold);font-size:20px;margin-top:8px;overflow-wrap:anywhere}
-input,select{width:100%;padding:12px;margin:7px 0 14px;border-radius:8px;border:1px solid #43536a;background:#101827;color:white}
-label{color:var(--muted);display:block}
-.product{background:var(--card);padding:15px;border-radius:12px;margin:10px 0}
-.product h3{color:var(--gold);margin-top:0}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-.danger{background:var(--red)}.secondary{background:#53657d;color:white}
-.hidden{display:none}small,.muted{color:var(--muted)}
-.good{color:var(--green)}.bad{color:var(--red)}
-.notice{border:1px solid var(--red);background:#3b2632;padding:14px;border-radius:12px;margin:12px 0}
-.notice h3{color:#ffaaaa;margin-top:0}
-.product-image{width:150px;height:92px;object-fit:contain;background:#fff;border-radius:10px;padding:5px;margin-bottom:10px}.card-art{width:150px;height:92px;border-radius:10px;margin-bottom:10px;padding:10px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 3px 10px #0005;background:linear-gradient(135deg,#273d69,#101827)}.card-art.touch{background:linear-gradient(135deg,#087e8b,#102b43)}.card-art strong{font-size:23px;letter-spacing:.5px}.card-art small{color:#fff;font-weight:bold;letter-spacing:1px}.stock-add{display:flex;gap:7px;align-items:center;margin-top:10px}.stock-add input{max-width:90px;margin:0}.stock-add button{padding:10px}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:560px}
-th,td{padding:9px;border-bottom:1px solid #43536a;text-align:left;vertical-align:top}
-th{color:var(--gold)}
-.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#43536a;font-size:12px}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--white);direction:ltr;text-align:left}
+header{padding:22px;background:#172438;border-bottom:2px solid var(--gold)}h1{margin:0;color:var(--gold)}header p{color:var(--muted);margin-bottom:0}
+main{padding:16px;max-width:1000px;margin:auto}nav{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+button{border:0;border-radius:9px;padding:11px 13px;background:var(--gold);color:#172438;font-weight:bold;cursor:pointer}button:disabled{opacity:.5}nav button{flex:1;min-width:90px}
+.panel{background:var(--panel);padding:16px;border-radius:14px;margin-bottom:15px}.stats,.stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{background:var(--card);padding:15px;border-radius:12px;min-width:0}.stat strong{display:block;color:var(--gold);font-size:20px;margin-top:8px;overflow-wrap:anywhere}
+input,select{width:100%;padding:12px;margin:7px 0 14px;border-radius:8px;border:1px solid #43536a;background:#101827;color:white}label{color:var(--muted);display:block}
+.product{background:var(--card);padding:15px;border-radius:12px;margin:10px 0}.product h3{color:var(--gold);margin-top:0}.actions{display:flex;gap:8px;flex-wrap:wrap}
+.danger{background:var(--red)}.secondary{background:#53657d;color:white}.hidden{display:none}small,.muted{color:var(--muted)}.good{color:var(--green)}.bad{color:var(--red)}
+.notice{border:1px solid var(--red);background:#3b2632;padding:14px;border-radius:12px;margin:12px 0}.notice h3{color:#ffaaaa;margin-top:0}
+.card-art{width:150px;height:92px;border-radius:10px;margin-bottom:10px;padding:10px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 3px 10px #0005;background:linear-gradient(135deg,#273d69,#101827)}
+.card-art.touch{background:linear-gradient(135deg,#087e8b,#102b43)}.card-art strong{font-size:23px;letter-spacing:.5px}.card-art small{color:#fff;font-weight:bold;letter-spacing:1px}
+.stock-add{display:flex;gap:7px;align-items:center;margin-top:10px;flex-wrap:wrap}.stock-add input{max-width:90px;margin:0}.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:560px}th,td{padding:9px;border-bottom:1px solid #43536a;text-align:left;vertical-align:top}th{color:var(--gold)}
 @media(min-width:650px){.stats,.stat-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-</style>
-</head>
+</style></head>
 <body>
 <header><h1>AlfaTouchPro 2</h1><p>Alfa &amp; Touch Recharge Cards Management</p></header>
 <main>
 <nav>
-<button onclick="show('home')">Home</button><button onclick="show('stock')">Stock</button><button onclick="show('sales')">Sales</button><button onclick="show('customers')">Customers</button><button onclick="show('history')">Sales History &amp; Statistics</button>
+<button onclick="show('home')">Home</button><button onclick="show('stock')">Stock</button><button onclick="show('sales')">Sales</button><button onclick="show('recharge')">Recharge</button><button onclick="show('customers')">Customers</button><button onclick="show('history')">History</button>
 </nav>
-
 <section id="home">
-<h2>Dashboard</h2>
-<div class="stats">
-<div class="stat">Card Types<strong id="count">0</strong></div>
-<div class="stat">Total Quantity<strong id="quantity">0</strong></div>
-<div class="stat">Stock Value<strong id="cost">0 USD</strong></div>
-<div class="stat">Number of Sales<strong id="salesCount">0</strong></div>
-</div>
-<div class="panel"><h3 style="color:var(--gold)">Welcome</h3><p>Manage your Alfa and Touch cards, stock, customers and sales.</p></div>
-<div id="homeOverdue"></div>
-<div class="panel"><h3>Today's Summary</h3><div class="stats">
-<div class="stat">Today's Sales<strong id="homeTodaySales">0 LBP | 0 USD</strong></div>
-<div class="stat">Today's Profit<strong id="homeTodayProfit">0.00 USD</strong></div>
-<div class="stat">Received Today<strong id="homeTodayReceived">0.00 USD</strong></div>
-<div class="stat">Today's Debt<strong id="homeTodayDebt">0.00 USD</strong></div>
+<h2>Dashboard</h2><div class="stats">
+<div class="stat">Card Types<strong id="count">0</strong></div><div class="stat">Total Quantity<strong id="quantity">0</strong></div><div class="stat">Stock Value<strong id="cost">0.00 USD</strong></div><div class="stat">Number of Sales<strong id="salesCount">0</strong></div>
+</div><div id="homeOverdue"></div><div class="panel"><h3>Today's Summary</h3><div class="stats">
+<div class="stat">Today's Sales<strong id="homeTodaySales">0 LBP | 0.00 USD</strong></div><div class="stat">Today's Profit<strong id="homeTodayProfit">0.00 USD</strong></div><div class="stat">Received Today<strong id="homeTodayReceived">0.00 USD</strong></div><div class="stat">Today's Debt<strong id="homeTodayDebt">0.00 USD</strong></div>
 </div></div>
-<div class="panel"><h3>Backup &amp; Restore</h3><p class="muted">Download a backup of your stock and sales before updating. Keep the file somewhere safe.</p>
-<button onclick="backupData()">Download Backup Now</button>
-<label style="margin-top:15px">Restore a Saved Backup</label><input type="file" id="restoreFile" accept="application/json,.json" onchange="restoreBackup(event)">
-</div>
+<div class="panel"><h3>Backup &amp; Restore</h3><p class="muted">Download a backup before updating. Keep it somewhere safe.</p><button onclick="backupData()">Download Backup Now</button><label style="margin-top:15px">Restore a Saved Backup</label><input type="file" id="restoreFile" accept="application/json,.json" onchange="restoreBackup(event)"></div>
 </section>
-
-<section id="stock" class="hidden"><h2>Stock</h2><input id="search" placeholder="Search cards..." oninput="render()"><div id="products"></div></section>
-
+<section id="stock" class="hidden"><h2>Stock — Cards Available by Type</h2><div id="stockSummary" class="stats"></div><input id="search" placeholder="Search cards..." oninput="render()"><div id="products"></div><button onclick="resetForm()">Add New Card</button></section>
 <section id="add" class="hidden"><h2 id="addTitle">Add New Card</h2><div class="panel">
-<label>Company</label><select id="brand"><option>Alfa</option><option>Touch</option></select>
-<label>Card Name</label><input id="name" placeholder="Example: Alfa 4.5">
-<p class="muted">Each card type displays its own card image. A custom card design appears if the original image is unavailable.</p>
-<label>Purchase Price</label><input id="buy" type="number" min="0" step="0.01">
-<label>Purchase Currency</label><select id="buyCurrency" onchange="purchaseCurrencyInfo()"><option value="USD">USD</option><option value="LBP">LBP</option></select>
-<label>Purchase USD Exchange Rate (LBP)</label><input id="buyRate" type="number" min="1" step="1" value="89500">
-<label>Selling Price</label><input id="sell" type="number" min="0" step="0.01">
-<label>Selling Price Currency</label><select id="sellCurrency" onchange="sellingCurrencyInfo()"><option value="USD">USD</option><option value="LBP">LBP</option></select>
-<label>Selling USD Exchange Rate (LBP)</label><input id="sellRate" type="number" min="1" step="1" value="89500">
-<label>Quantity</label><input id="qty" type="number" min="0" step="1">
-<button onclick="saveProduct()">Save Card</button> <button class="secondary" onclick="resetForm()">Cancel</button>
+<label>Company</label><select id="brand"><option>Alfa</option><option>Touch</option></select><label>Card Name</label><input id="name" placeholder="Example: Alfa 4.5">
+<label>Purchase Price</label><input id="buy" type="number" min="0" step="0.01"><label>Purchase Currency</label><select id="buyCurrency" onchange="purchaseCurrencyInfo()"><option>USD</option><option>LBP</option></select>
+<label>Purchase USD Exchange Rate (LBP)</label><input id="buyRate" type="number" min="1" value="89500"><label>Selling Price</label><input id="sell" type="number" min="0" step="0.01">
+<label>Selling Price Currency</label><select id="sellCurrency" onchange="sellingCurrencyInfo()"><option>USD</option><option>LBP</option></select><label>Selling USD Exchange Rate (LBP)</label><input id="sellRate" type="number" min="1" value="89500">
+<label>Quantity</label><input id="qty" type="number" min="0" step="1"><button onclick="saveProduct()">Save Card</button> <button class="secondary" onclick="show('stock')">Cancel</button>
 </div></section>
-
 <section id="sales" class="hidden"><h2>New Sale</h2><div class="panel">
 <label>Select Card</label><select id="saleProduct" onchange="saleProductInfo()"></select><div id="saleProductInfo" class="muted"></div>
-<label>Quantity</label><input id="saleQty" type="number" min="1" step="1" value="1">
-<label>Selling Currency</label><select id="saleCurrency" onchange="saleCurrencyInfo()"><option value="LBP">LBP</option><option value="USD">USD</option></select>
-<label>USD Exchange Rate (LBP)</label><input id="saleRate" type="number" min="1" value="89500">
-<label>Customer</label><input id="saleCustomer" list="customerOptions" placeholder="Customer name (or leave empty for Cash)"><datalist id="customerOptions"></datalist>
-<label>Payment Type</label><select id="paymentType" onchange="paymentTypeInfo()"><option value="Cash">Cash</option><option value="Credit">Credit</option><option value="Partial">Partial Payment</option></select>
-<label>Amount Received</label><input id="saleReceived" type="number" min="0" step="0.01">
-<label>Received Currency</label><select id="receivedCurrency"><option value="USD">USD</option><option value="LBP">LBP</option></select>
-<label>Received USD Exchange Rate (LBP)</label><input id="receivedRate" type="number" min="1" value="89500">
-<p id="saleTotalPreview" class="muted"></p>
-<button onclick="completeSale()">Complete Sale</button>
+<label>Quantity</label><input id="saleQty" type="number" min="1" step="1" value="1"><label>Selling Currency</label><select id="saleCurrency" onchange="saleCurrencyInfo()"><option>LBP</option><option>USD</option></select>
+<label>USD Exchange Rate (LBP)</label><input id="saleRate" type="number" min="1" value="89500"><label>Customer</label><input id="saleCustomer" list="customerOptions" placeholder="Customer name (or leave empty for Cash)"><datalist id="customerOptions"></datalist>
+<label>Payment Type</label><select id="paymentType" onchange="paymentTypeInfo()"><option>Cash</option><option>Credit</option><option>Partial</option></select>
+<label>Amount Received</label><input id="saleReceived" type="number" min="0" step="0.01"><label>Received Currency</label><select id="receivedCurrency"><option>USD</option><option>LBP</option></select>
+<label>Received USD Exchange Rate (LBP)</label><input id="receivedRate" type="number" min="1" value="89500"><p id="saleTotalPreview" class="muted"></p><button onclick="completeSale()">Complete Sale</button>
 </div></section>
-
-<section id="customers" class="hidden"><h2>Customers</h2>
-<div class="panel"><label>Customer Name</label><input id="customerName" placeholder="Customer name"><label>Phone</label><input id="customerPhone" placeholder="Phone number"><button onclick="addCustomer()">Add Customer</button></div>
-<div id="customerList"></div>
-</section>
-
-<section id="history" class="hidden"><h2>Sales History &amp; Statistics</h2>
-<div class="panel"><h3>Statistics</h3><div class="stats">
-<div class="stat">All-Time Sales<strong id="totalSales">0 LBP | 0 USD</strong></div>
-<div class="stat">Total Profit<strong id="totalProfit">0.00 USD</strong></div>
-<div class="stat">Today's Sales<strong id="daySales">0 LBP | 0 USD</strong></div>
-<div class="stat">Today's Profit<strong id="dayProfit">0.00 USD</strong></div>
-<div class="stat">Current Month Sales<strong id="monthSales">0 LBP | 0 USD</strong></div>
-<div class="stat">Current Month Profit<strong id="monthProfit">0.00 USD</strong></div>
-</div></div><div id="historyList"></div>
-</section>
+<section id="recharge" class="hidden"><h2>Customer Recharge</h2><div class="panel">
+<label>Customer</label><input id="rechargeCustomer" list="customerOptions" placeholder="Customer name"><label>Recharge Type</label><select id="rechargeType" onchange="rechargeTypeInfo()"><option value="USD">Dollar recharge ($)</option><option value="DAYS">Days only (no $)</option></select>
+<label id="rechargeAmountLabel">Dollar Amount ($)</label><input id="rechargeAmount" type="number" min="0.01" step="0.01" placeholder="Enter dollars"><p class="muted" id="rechargeHelp">This records a dollar-only recharge.</p><button onclick="saveRecharge()">Save Recharge</button>
+</div><div id="rechargeHistory"></div></section>
+<section id="customers" class="hidden"><h2>Customers</h2><div class="panel"><label>Customer Name</label><input id="customerName" placeholder="Customer name"><label>Phone</label><input id="customerPhone" placeholder="Phone number"><button onclick="addCustomer()">Add Customer</button></div><div id="customerList"></div></section>
+<section id="history" class="hidden"><h2>Sales History &amp; Statistics</h2><div class="panel"><h3>Statistics</h3><div class="stats">
+<div class="stat">All-Time Sales<strong id="totalSales">0 LBP | 0.00 USD</strong></div><div class="stat">Total Profit<strong id="totalProfit">0.00 USD</strong></div><div class="stat">Today's Sales<strong id="daySales">0 LBP | 0.00 USD</strong></div><div class="stat">Today's Profit<strong id="dayProfit">0.00 USD</strong></div><div class="stat">Current Month Sales<strong id="monthSales">0 LBP | 0.00 USD</strong></div><div class="stat">Current Month Profit<strong id="monthProfit">0.00 USD</strong></div>
+</div></div><h3>Card Sales</h3><div id="historyList"></div><h3>Customer Recharges</h3><div id="historyRecharges"></div></section>
 </main>
-
 <script>
-const PRODUCTS_KEY='alfa2_products';
-const SALES_KEY='alfa2_sales';
-const CUSTOMERS_KEY='alfa2_customers';
-let products=readArray(PRODUCTS_KEY), sales=readArray(SALES_KEY), customers=readArray(CUSTOMERS_KEY);
-let editId=null;
+const PRODUCTS_KEY='alfa2_products',SALES_KEY='alfa2_sales',CUSTOMERS_KEY='alfa2_customers',RECHARGES_KEY='alfa2_recharges';
+let products=readArray(PRODUCTS_KEY),sales=readArray(SALES_KEY),customers=readArray(CUSTOMERS_KEY),recharges=readArray(RECHARGES_KEY),editId=null;
 const DEFAULT_RATE=89500;
-// Officially listed USD recharge denominations. All catalog entries start at zero stock.
 const CARD_CATALOG=[
  ...[1,1.22,2,3,3.03,4.5,7.58,10,15.15,20,22.73,30,50,77.28,100].map(v=>({brand:'Alfa',name:'Alfa $'+v})),
  ...[3.79,4.5,7.58,10,15.15,22.73].map(v=>({brand:'Touch',name:'Touch $'+v}))
 ];
-function seedCardCatalog(){
- let changed=false;
- for(const item of CARD_CATALOG){
-  if(!products.some(p=>(p.brand||'').toLowerCase()===item.brand.toLowerCase()&&(p.name||'').toLowerCase()===item.name.toLowerCase())){
-   products.push({id:'catalog-'+item.brand.toLowerCase()+'-'+String(item.name.split('$')[1]).replace('.','_'),brand:item.brand,name:item.name,buy:0,sell:0,qty:0,buyCurrency:'USD',buyRate:DEFAULT_RATE,sellCurrency:'USD',sellRate:DEFAULT_RATE,catalog:true});changed=true;
-  }
- }
- if(changed)saveData();
-}
-
-
-function readArray(key){try{const v=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(v)?v:[]}catch(e){return[]}}
-function saveData(){
- localStorage.setItem(PRODUCTS_KEY,JSON.stringify(products));
- localStorage.setItem(SALES_KEY,JSON.stringify(sales));
- localStorage.setItem(CUSTOMERS_KEY,JSON.stringify(customers));
-}
-function money(n){return (Number(n)||0).toFixed(2)+' USD'}
-function fmt(n){return (Number(n)||0).toLocaleString('en-US',{maximumFractionDigits:2})}
+function readArray(k){try{let v=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(v)?v:[]}catch(e){return[]}}
+function saveData(){localStorage.setItem(PRODUCTS_KEY,JSON.stringify(products));localStorage.setItem(SALES_KEY,JSON.stringify(sales));localStorage.setItem(CUSTOMERS_KEY,JSON.stringify(customers));localStorage.setItem(RECHARGES_KEY,JSON.stringify(recharges))}
+function seedCardCatalog(){let changed=false;for(const x of CARD_CATALOG)if(!products.some(p=>(p.brand||'').toLowerCase()===x.brand.toLowerCase()&&(p.name||'').toLowerCase()===x.name.toLowerCase())){products.push({id:'catalog-'+x.brand.toLowerCase()+'-'+String(x.name.split('$')[1]).replace('.','_'),brand:x.brand,name:x.name,buy:0,sell:0,qty:0,buyCurrency:'USD',buyRate:DEFAULT_RATE,sellCurrency:'USD',sellRate:DEFAULT_RATE,catalog:true});changed=true}if(changed)saveData()}
+function money(n){return (Number(n)||0).toFixed(2)+' USD'}function fmt(n){return (Number(n)||0).toLocaleString('en-US',{maximumFractionDigits:2})}
 function localDayKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function localMonthKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
-function usdValue(value,currency,rate){return currency==='LBP'?Number(value)/(Number(rate)||DEFAULT_RATE):Number(value)}
-function productBuyUSD(p){return usdValue(p.buy,p.buyCurrency||'USD',p.buyRate||DEFAULT_RATE)}
-function productSellUSD(p){return usdValue(p.sell,p.sellCurrency||'USD',p.sellRate||DEFAULT_RATE)}
-function productSellOriginal(p){return Number(p.sell)||0}
-function imageFor(p){return ''}
-function cardArt(p){
- const brand=(p.brand||'Alfa').toLowerCase()==='touch'?'touch':'alfa';
- const value=String(p.name||'').match(/\$?([0-9]+(?:\.[0-9]+)?)/);
- const face=value?'$'+value[1]:'RECHARGE';
- return `<div class="card-art ${brand}"><small>${brand==='alfa'?'ALFA':'touch'}</small><strong>${esc(face)}</strong><small>RECHARGE CARD</small></div>`;
-}
+function usdValue(v,c,r){return c==='LBP'?Number(v)/(Number(r)||DEFAULT_RATE):Number(v)}
+function productBuyUSD(p){return usdValue(p.buy,p.buyCurrency||'USD',p.buyRate||DEFAULT_RATE)}function productSellUSD(p){return usdValue(p.sell,p.sellCurrency||'USD',p.sellRate||DEFAULT_RATE)}
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function show(id){
- document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
- const el=document.getElementById(id);if(el)el.classList.remove('hidden');
- if(id==='stock')render();if(id==='sales')populateSaleProducts();if(id==='customers')renderCustomers();if(id==='history')renderHistory();
-}
+function cardArt(p){let b=(p.brand||'Alfa').toLowerCase()==='touch'?'touch':'alfa',m=String(p.name||'').match(/\$?([0-9]+(?:\.[0-9]+)?)/);return `<div class="card-art ${b}"><small>${b==='alfa'?'ALFA':'TOUCH'}</small><strong>${m?'$'+m[1]:'RECHARGE'}</strong><small>RECHARGE CARD</small></div>`}
+function show(id){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById(id)?.classList.remove('hidden');if(id==='stock')render();if(id==='sales')populateSaleProducts();if(id==='customers')renderCustomers();if(id==='history'){renderHistory();renderRechargeHistory('historyRecharges')}if(id==='recharge'){populateSaleProducts();renderRechargeHistory('rechargeHistory')}}
 function purchaseCurrencyInfo(){document.getElementById('buyRate').disabled=document.getElementById('buyCurrency').value==='USD'}
 function sellingCurrencyInfo(){document.getElementById('sellRate').disabled=document.getElementById('sellCurrency').value==='USD'}
 function saleCurrencyInfo(){document.getElementById('saleRate').disabled=document.getElementById('saleCurrency').value==='USD';saleProductInfo()}
-function paymentTypeInfo(){
- const t=document.getElementById('paymentType').value, input=document.getElementById('saleReceived');
- if(t==='Cash'){input.disabled=false;input.placeholder='Full amount received'}
- if(t==='Credit'){input.value='0';input.disabled=true}
- if(t==='Partial'){input.disabled=false;input.placeholder='Amount received'}
-}
-function resetForm(){
- editId=null;document.getElementById('addTitle').textContent='Add New Card';
- ['name','buy','sell','qty'].forEach(id=>document.getElementById(id).value='');
- document.getElementById('brand').value='Alfa';document.getElementById('buyCurrency').value='USD';document.getElementById('sellCurrency').value='USD';
- document.getElementById('buyRate').value=DEFAULT_RATE;document.getElementById('sellRate').value=DEFAULT_RATE;
- purchaseCurrencyInfo();sellingCurrencyInfo();show('add');
-}
-function saveProduct(){
- const brand=document.getElementById('brand').value,name=document.getElementById('name').value.trim();
- const buy=Number(document.getElementById('buy').value),sell=Number(document.getElementById('sell').value),qty=Number(document.getElementById('qty').value);
- if(!name||!Number.isFinite(buy)||buy<0||!Number.isFinite(sell)||sell<0||!Number.isInteger(qty)||qty<0){alert('Please enter a card name, valid prices and a whole-number quantity.');return}
- const item={id:editId??Date.now(),brand,name,buy,sell,qty,buyCurrency:document.getElementById('buyCurrency').value,buyRate:Number(document.getElementById('buyRate').value)||DEFAULT_RATE,sellCurrency:document.getElementById('sellCurrency').value,sellRate:Number(document.getElementById('sellRate').value)||DEFAULT_RATE};
- if(editId!==null){const i=products.findIndex(p=>String(p.id)===String(editId));if(i>=0)products[i]={...products[i],...item}}
- else products.push(item);
- saveData();resetForm();render();alert('Card saved successfully.');
-}
-function editProduct(id){
- const p=products.find(x=>String(x.id)===String(id));if(!p)return;editId=p.id;
- document.getElementById('addTitle').textContent='Edit Card';document.getElementById('brand').value=p.brand||'Alfa';
- document.getElementById('name').value=p.name||'';document.getElementById('buy').value=p.buy??0;document.getElementById('sell').value=p.sell??0;document.getElementById('qty').value=p.qty??0;
- document.getElementById('buyCurrency').value=p.buyCurrency||'USD';document.getElementById('sellCurrency').value=p.sellCurrency||'USD';
- document.getElementById('buyRate').value=p.buyRate||DEFAULT_RATE;document.getElementById('sellRate').value=p.sellRate||DEFAULT_RATE;
- purchaseCurrencyInfo();sellingCurrencyInfo();show('add');
-}
-function deleteProduct(id){
- const p=products.find(x=>String(x.id)===String(id));if(!p)return;
- if(!confirm('Delete '+p.name+' from stock? Existing sales history will remain.'))return;
- products=products.filter(x=>String(x.id)!==String(id));saveData();render();
-}
-function addStock(id){
- const p=products.find(x=>String(x.id)===String(id));if(!p)return;
- const input=document.getElementById('stockqty-'+id),amount=Number(input?.value);
- if(!Number.isInteger(amount)||amount<1){alert('Enter a whole quantity greater than zero.');return}
- p.qty=(Number(p.qty)||0)+amount;saveData();render();populateSaleProducts();
-}
-function render(){
- const q=(document.getElementById('search')?.value||'').toLowerCase();
- const list=products.filter(p=>((p.brand||'')+' '+(p.name||'')).toLowerCase().includes(q));
- document.getElementById('products').innerHTML=list.length?list.map(p=>`<div class="product">${cardArt(p)}<h3>${esc(p.brand)} — ${esc(p.name)}</h3><p>Quantity: <b>${fmt(p.qty)}</b></p><p>Purchase: ${fmt(p.buy)} USD | Selling: ${fmt(p.sell)} USD</p><p>Profit per unit: <b class="good">${money(productSellUSD(p)-productBuyUSD(p))}</b></p><div class="stock-add"><input id="stockqty-${esc(p.id)}" type="number" min="1" step="1" value="1" aria-label="Quantity to add"><button onclick="addStock('${esc(p.id)}')">Add to Stock</button><button class="secondary" onclick="editProduct('${esc(p.id)}')">Prices</button></div></div>`).join(''):'<p class="muted">No cards found. Add a card to begin.</p>';
- updateDashboard();
-}
-function populateSaleProducts(){
- const sel=document.getElementById('saleProduct'),old=sel.value;
- sel.innerHTML='<option value="">Choose a card</option>'+products.filter(p=>Number(p.qty)>0).map(p=>`<option value="${esc(p.id)}">${esc(p.brand)} — ${esc(p.name)} (Stock: ${fmt(p.qty)})</option>`).join('');
- if([...sel.options].some(o=>o.value===old))sel.value=old;saleProductInfo();
- const opts=document.getElementById('customerOptions');opts.innerHTML=customers.map(c=>`<option value="${esc(c.name)}">`).join('');
-}
-function saleProductInfo(){
- const p=products.find(x=>String(x.id)===document.getElementById('saleProduct').value),el=document.getElementById('saleProductInfo');
- if(!p){el.textContent='Select a card to see its price and available stock.';document.getElementById('saleTotalPreview').textContent='';return}
- const cur=document.getElementById('saleCurrency').value,rate=Number(document.getElementById('saleRate').value)||DEFAULT_RATE;
- const unit=cur==='LBP'?productSellUSD(p)*rate:productSellUSD(p);
- el.textContent='Available: '+p.qty+' | Estimated unit price: '+fmt(unit)+' '+cur+' | Profit per unit: '+money(productSellUSD(p)-productBuyUSD(p));
- const qty=Math.max(0,Number(document.getElementById('saleQty').value)||0);
- document.getElementById('saleTotalPreview').textContent='Estimated total: '+fmt(unit*qty)+' '+cur;
-}
-function completeSale(){
- const p=products.find(x=>String(x.id)===document.getElementById('saleProduct').value),qty=Number(document.getElementById('saleQty').value);
- if(!p){alert('Please select a card.');return}
- if(!Number.isInteger(qty)||qty<1||qty>Number(p.qty)){alert('Please enter a valid quantity within available stock.');return}
- const sc=document.getElementById('saleCurrency').value,sr=sc==='LBP'?(Number(document.getElementById('saleRate').value)||DEFAULT_RATE):1;
- const unitUSD=productSellUSD(p),totalUSD=unitUSD*qty,totalOriginal=sc==='LBP'?totalUSD*sr:totalUSD;
- const type=document.getElementById('paymentType').value,customer=document.getElementById('saleCustomer').value.trim()||'Cash Customer';
- const rc=document.getElementById('receivedCurrency').value,rr=rc==='LBP'?(Number(document.getElementById('receivedRate').value)||DEFAULT_RATE):1;
- let paidOriginal=type==='Credit'?0:Number(document.getElementById('saleReceived').value||0);
- if(type==='Cash'&&(!paidOriginal||paidOriginal<=0))paidOriginal=rc===sc?totalOriginal:(rc==='LBP'?totalUSD*rr:totalUSD);
- let receivedUSD=usdValue(paidOriginal,rc,rr);
- if(type==='Cash')receivedUSD=totalUSD;
- if(!Number.isFinite(receivedUSD)||receivedUSD<0||receivedUSD>totalUSD+0.01){alert('Received amount cannot be greater than the sale total.');return}
- if(type==='Cash'&&receivedUSD<totalUSD-.01){alert('For a partial payment, choose Partial Payment.');return}
- const now=new Date(),debtUSD=Math.max(0,totalUSD-receivedUSD);
- const sale={id:Date.now(),product:p.name,brand:p.brand,image:imageFor(p),qty,unitPrice:unitUSD,unitPriceOriginal:productSellOriginal(p),saleCurrency:sc,saleRate:sr,totalOriginal,totalUSD,received:paidOriginal,currency:rc,rate:rr,receivedUSD,debtUSD,customer,paymentType:type,profit:(unitUSD-productBuyUSD(p))*qty,timestamp:now.toISOString(),dayKey:localDayKey(now),monthKey:localMonthKey(now),date:now.toLocaleString('en-US'),payments:receivedUSD>0?[{amountUSD:receivedUSD,amountOriginal:paidOriginal,currency:rc,rate:rr,date:now.toISOString()}]:[]};
- p.qty=Number(p.qty)-qty;sales.unshift(sale);saveData();
- document.getElementById('saleQty').value=1;document.getElementById('saleCustomer').value='';document.getElementById('saleReceived').value='';
- document.getElementById('paymentType').value='Cash';paymentTypeInfo();populateSaleProducts();updateDashboard();renderHistory();
- alert('Sale completed successfully.');show('history');
-}
-function addCustomer(){
- const name=document.getElementById('customerName').value.trim(),phone=document.getElementById('customerPhone').value.trim();
- if(!name){alert('Enter customer name.');return}
- const existing=customers.find(c=>c.name.toLowerCase()===name.toLowerCase());
- if(existing){existing.phone=phone||existing.phone||''}else customers.push({id:Date.now(),name,phone});
- document.getElementById('customerName').value='';document.getElementById('customerPhone').value='';
- saveData();renderCustomers();populateSaleProducts();
-}
-function renderCustomers(){
- const el=document.getElementById('customerList');
- el.innerHTML=customers.length?customers.map(c=>{
- const debt=sales.filter(s=>(s.customer||'').toLowerCase()===c.name.toLowerCase()).reduce((a,s)=>a+(Number(s.debtUSD)||0),0);
- return `<div class="product"><h3>${esc(c.name)}</h3><p>Phone: ${esc(c.phone||'—')}</p><p>Outstanding balance: <b class="${debt>.01?'bad':'good'}">${money(debt)}</b></p><div class="actions"><button onclick="recordCustomerPayment('${esc(c.name).replace(/'/g,"\\'")}')">Record Payment</button><button class="danger" onclick="deleteCustomer('${esc(c.id)}')">Delete</button></div></div>`;
- }).join(''):'<p class="muted">No customers added yet.</p>';
-}
-function deleteCustomer(id){
- if(!confirm('Delete this customer from the customer list? Sales history will remain.'))return;
- customers=customers.filter(c=>String(c.id)!==String(id));saveData();renderCustomers();populateSaleProducts();
-}
-function recordCustomerPayment(name){
- const open=sales.filter(s=>(s.customer||'').toLowerCase()===name.toLowerCase()&&Number(s.debtUSD)>.01);
- const balance=open.reduce((a,s)=>a+Number(s.debtUSD),0);
- if(!open.length){alert('This customer has no outstanding balance.');return}
- const amount=Number(prompt('Outstanding balance: '+money(balance)+'\nEnter amount received:',''));
- if(!Number.isFinite(amount)||amount<=0)return;
- const currency=(prompt('Enter payment currency: USD or LBP','USD')||'').toUpperCase();
- if(!['USD','LBP'].includes(currency)){alert('Currency must be USD or LBP.');return}
- const rate=currency==='LBP'?Number(prompt('Enter USD exchange rate in LBP:',String(DEFAULT_RATE))):1;
- if(currency==='LBP'&&(!Number.isFinite(rate)||rate<=0)){alert('Invalid exchange rate.');return}
- const amountUSD=usdValue(amount,currency,rate);
- if(amountUSD>balance+.01){alert('Payment is greater than the outstanding balance.');return}
- let remaining=amountUSD;
- open.sort((a,b)=>new Date(a.timestamp||0)-new Date(b.timestamp||0));
- for(const s of open){
-  if(remaining<=.001)break;
-  const applied=Math.min(Number(s.debtUSD)||0,remaining);
-  s.debtUSD=Math.max(0,(Number(s.debtUSD)||0)-applied);
-  s.receivedUSD=(Number(s.receivedUSD)||0)+applied;
-  s.payments=Array.isArray(s.payments)?s.payments:[];
-  s.payments.push({amountUSD:applied,amountOriginal:currency==='LBP'?applied*rate:applied,currency,rate,date:new Date().toISOString()});
-  remaining-=applied;
- }
- saveData();renderCustomers();renderHistory();updateDashboard();alert('Payment recorded successfully.');
-}
-function recordSalePayment(id){
- const sale=sales.find(s=>String(s.id)===String(id));if(!sale)return;
- if(!sale.customer||sale.customer==='Cash Customer'){alert('This sale has no registered customer.');return}
- recordCustomerPayment(sale.customer);
-}
-function saleCurrencyOf(x){return x.saleCurrency==='LBP'?'LBP':'USD'}
-function saleOriginalAmount(x){
- if(x.totalOriginal!==undefined&&x.totalOriginal!==null)return Number(x.totalOriginal)||0;
- return Number(x.totalUSD??x.receivedUSD??0)||0;
-}
-function salesByCurrency(arr){
- let lbp=0,usd=0;
- arr.forEach(x=>{const amount=saleOriginalAmount(x);if(saleCurrencyOf(x)==='LBP')lbp+=amount;else usd+=amount});
- return {lbp,usd};
-}
-function salesByCurrencyText(arr){
- const v=salesByCurrency(arr);
- return v.lbp.toLocaleString('en-US',{maximumFractionDigits:0})+' LBP | '+v.usd.toFixed(2)+' USD';
-}
-function saleTotalDisplay(x){return fmt(saleOriginalAmount(x))+' '+saleCurrencyOf(x)}
-function dayOfSale(s){if(s.dayKey)return s.dayKey;const d=new Date(s.timestamp||s.date||0);return isNaN(d)?'':localDayKey(d)}
-function monthOfSale(s){if(s.monthKey)return s.monthKey;const d=new Date(s.timestamp||s.date||0);return isNaN(d)?'':localMonthKey(d)}
-function saleProfit(s){return Number(s.profit)||0}
-function receivedForSale(s){return Number(s.receivedUSD)||0}
-function debtForSale(s){return Number(s.debtUSD)||0}
-function renderHistory(){
- const now=new Date(),today=localDayKey(now),month=localMonthKey(now);
- const day=sales.filter(s=>dayOfSale(s)===today),mon=sales.filter(s=>monthOfSale(s)===month);
- document.getElementById('totalSales').textContent=salesByCurrencyText(sales);
- document.getElementById('totalProfit').textContent=money(sales.reduce((a,s)=>a+saleProfit(s),0));
- document.getElementById('daySales').textContent=salesByCurrencyText(day);
- document.getElementById('dayProfit').textContent=money(day.reduce((a,s)=>a+saleProfit(s),0));
- document.getElementById('monthSales').textContent=salesByCurrencyText(mon);
- document.getElementById('monthProfit').textContent=money(mon.reduce((a,s)=>a+saleProfit(s),0));
- const el=document.getElementById('historyList');
- el.innerHTML=sales.length?sales.map(s=>{
- const debt=debtForSale(s),payments=Array.isArray(s.payments)?s.payments:[];
- return `<div class="product"><h3>${esc(s.brand||'')} — ${esc(s.product||'')}</h3><p>${esc(s.date||new Date(s.timestamp||0).toLocaleString())}</p><p>Customer: ${esc(s.customer||'Cash Customer')} | Quantity: ${fmt(s.qty)}</p><p>Sale Total: <b>${saleTotalDisplay(s)}</b> | Profit: <b class="good">${money(saleProfit(s))}</b></p><p>Received: ${money(receivedForSale(s))} | Balance: <b class="${debt>.01?'bad':'good'}">${money(debt)}</b></p><p class="${debt>.01?'bad':'good'}"><b>${debt>.01?'PAYMENT DUE':'PAID — DEBT SETTLED'}</b></p>${payments.length?'<div><b>Payment history</b>'+payments.map(pay=>`<p class="muted">${Number(pay.amountUSD||0).toFixed(2)} USD received — ${esc(pay.date?new Date(pay.date).toLocaleString():'Date unavailable')}</p>`).join('')+'</div>':''}${debt>.01?`<button onclick="recordSalePayment('${esc(s.id)}')">Record Payment</button>`:''}</div>`;
- }).join(''):'<p class="muted">No sales recorded yet.</p>';
-}
-function overdueSales(){
- const now=Date.now();
- return sales.filter(s=>debtForSale(s)>.01&&(s.customer||'Cash Customer')!=='Cash Customer'&&now-new Date(s.timestamp||0).getTime()>=30*86400000);
-}
-function renderOverdue(){
- const list=overdueSales(),groups={};
- list.forEach(s=>{const n=s.customer||'Unknown';if(!groups[n])groups[n]={balance:0,oldest:0};groups[n].balance+=debtForSale(s);const age=Math.floor((Date.now()-new Date(s.timestamp||0).getTime())/86400000);groups[n].oldest=Math.max(groups[n].oldest,age)});
- const el=document.getElementById('homeOverdue');
- el.innerHTML=Object.keys(groups).length?'<div class="notice"><h3>Overdue Customer Balances (30+ days)</h3>'+Object.entries(groups).map(([n,v])=>`<p><b>${esc(n)}</b>: ${money(v.balance)} — ${v.oldest} days overdue</p><button onclick="recordCustomerPayment('${esc(n).replace(/'/g,"\\'")}')">Record Payment</button>`).join('')+'</div>':'';
-}
-function updateDashboard(){
- const totalQty=products.reduce((a,p)=>a+(Number(p.qty)||0),0),stockValue=products.reduce((a,p)=>a+productBuyUSD(p)*(Number(p.qty)||0),0);
- document.getElementById('count').textContent=products.length;document.getElementById('quantity').textContent=fmt(totalQty);
- document.getElementById('cost').textContent=money(stockValue);document.getElementById('salesCount').textContent=sales.length;
- const today=localDayKey(new Date()),day=sales.filter(s=>dayOfSale(s)===today);
- document.getElementById('homeTodaySales').textContent=salesByCurrencyText(day);
- document.getElementById('homeTodayProfit').textContent=money(day.reduce((a,s)=>a+saleProfit(s),0));
- document.getElementById('homeTodayReceived').textContent=money(day.reduce((a,s)=>a+receivedForSale(s),0));
- document.getElementById('homeTodayDebt').textContent=money(day.reduce((a,s)=>a+debtForSale(s),0));
- renderOverdue();
-}
-function backupData(){
- const data={app:'AlfaTouchPro 2',version:2,createdAt:new Date().toISOString(),products,sales,customers};
- const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
- const url=URL.createObjectURL(blob),a=document.createElement('a');
- a.href=url;a.download='AlfaTouchPro2-backup-'+localDayKey(new Date())+'.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
-}
-function restoreBackup(event){
- const file=event.target.files&&event.target.files[0];if(!file)return;
- const reader=new FileReader();
- reader.onload=()=>{
-  try{
-   const data=JSON.parse(reader.result);
-   if(!data||!Array.isArray(data.products)||!Array.isArray(data.sales)||!Array.isArray(data.customers))throw new Error('Invalid backup format');
-   if(!confirm('Restore this backup? Current app data will be replaced by the selected backup. Download a backup first if needed.'))return;
-   products=data.products;sales=data.sales;customers=data.customers;saveData();render();renderHistory();renderCustomers();populateSaleProducts();alert('Backup restored successfully.');
-  }catch(e){alert('Could not restore this file. Please select a valid AlfaTouchPro backup.')}
-  finally{event.target.value=''}
- };
- reader.readAsText(file);
-}
-// Make functions available to the HTML inline buttons and input handlers.
-Object.assign(window, {
- show, backupData, restoreBackup, render, purchaseCurrencyInfo,
- sellingCurrencyInfo, saveProduct, resetForm, saleProductInfo,
- saleCurrencyInfo, paymentTypeInfo, completeSale, addCustomer,
- editProduct, deleteProduct, recordCustomerPayment, recordSalePayment, addStock, deleteCustomer
-});
-
-function init(){
- seedCardCatalog();
- purchaseCurrencyInfo();sellingCurrencyInfo();saleCurrencyInfo();paymentTypeInfo();
- render();renderHistory();renderCustomers();populateSaleProducts();
-}
-document.getElementById('saleQty').addEventListener('input',saleProductInfo);
-document.getElementById('saleRate').addEventListener('input',saleProductInfo);
-document.getElementById('saleReceived').addEventListener('input',()=>{});
-init();
-</script>
-</body>
-</html>
+function paymentTypeInfo(){let t=document.getElementById('paymentType').value,i=document.getElementById('saleReceived');i.disabled=t==='Credit';if(t==='Credit')i.value='0';if(t==='Cash')i.placeholder='Full amount received';if(t==='Partial')i.placeholder='Amount received'}
+function resetForm(){editId=null;document.getElementById('addTitle').textContent='Add New Card';['name','buy','sell','qty'].forEach(x=>document.getElementById(x).value='');document.getElementById('brand').value='Alfa';document.getElementById('buyCurrency').value='USD';document.getElementById('sellCurrency').value='USD';document.getElementById('buyRate').value=DEFAULT_RATE;document.getElementById('sellRate').value=DEFAULT_RATE;purchaseCurrencyInfo();sellingCurrencyInfo();show('add')}
+function saveProduct(){let brand=document.getElementById('brand').value,name=document.getElementById('name').value.trim(),buy=Number(document.getElementById('buy').value),sell=Number(document.getElementById('sell').value),qty=Number(document.getElementById('qty').value);if(!name||!Number.isFinite(buy)||buy<0||!Number.isFinite(sell)||sell<0||!Number.isInteger(qty)||qty<0){alert('Please enter a card name, valid prices and a whole-number quantity.');return}
+let item={id:editId??Date.now(),brand,name,buy,sell,qty,buyCurrency:document.getElementById('buyCurrency').value,buyRate:Number(document.getElementById('buyRate').value)||DEFAULT_RATE,sellCurrency:document.getElementById('sellCurrency').value,sellRate:Number(document.getElementById('sellRate').value)||DEFAULT_RATE};if(editId!==null){let i=products.findIndex(p=>String(p.id)===String(editId));if(i>=0)products[i]={...products[i],...item}}else products.push(item);saveData();show('stock');alert('Card saved successfully.')}
+function editProduct(id){let p=products.find(x=>String(x.id)===String(id));if(!p)return;editId=p.id;document.getElementById('addTitle').textContent='Edit Card';for(let [k,v] of Object.entries({brand:p.brand||'Alfa',name:p.name||'',buy:p.buy??0,sell:p.sell??0,qty:p.qty??0,buyCurrency:p.buyCurrency||'USD',sellCurrency:p.sellCurrency||'USD',buyRate:p.buyRate||DEFAULT_RATE,sellRate:p.sellRate||DEFAULT_RATE}))document.getElementById(k).value=v;purchaseCurrencyInfo();sellingCurrencyInfo();show('add')}
+function deleteProduct(id){let p=products.find(x=>String(x.id)===String(id));if(!p)return;if(!confirm('Delete '+p.name+' from stock? Existing sales history will remain.'))return;products=products.filter(x=>String(x.id)!==String(id));saveData();render()}
+function addStock(id){let p=products.find(x=>String(x.id)===String(id)),n=Number(document.getElementById('stockqty-'+id)?.value);if(!p)return;if(!Number.isInteger(n)||n<1){alert('Enter a whole quantity greater than zero.');return}p.qty=(Number(p.qty)||0)+n;saveData();render();populateSaleProducts()}
+function render(){let q=(document.getElementById('search')?.value||'').toLowerCase(),list=products.filter(p=>((p.brand||'')+' '+(p.name||'')).toLowerCase().includes(q));document.getElementById('products').innerHTML=list.map(p=>`<div class="product">${cardArt(p)}<h3>${esc(p.brand)} — ${esc(p.name)}</h3><p>Available stock: <b>${fmt(p.qty)}</b></p><p>Purchase: ${fmt(p.buy)} ${esc(p.buyCurrency||'USD')} | Selling: ${fmt(p.sell)} ${esc(p.sellCurrency||'USD')}</p><p>Profit per unit: <b class="good">${money(productSellUSD(p)-productBuyUSD(p))}</b></p><div class="stock-add"><input id="stockqty-${esc(p.id)}" type="number" min="1" step="1" value="1"><button onclick="addStock('${esc(p.id)}')">Add Stock</button><button class="secondary" onclick="editProduct('${esc(p.id)}')">Prices</button><button class="danger" onclick="deleteProduct('${esc(p.id)}')">Delete</button></div></div>`).join('')||'<p class="muted">No cards found.</p>';
+let summary=document.getElementById('stockSummary');summary.innerHTML=products.map(p=>`<div class="stat">${esc(p.brand)} — ${esc(p.name)}<strong>${fmt(p.qty)} cards</strong></div>`).join('');updateDashboard()}
+function populateSaleProducts(){let sel=document.getElementById('saleProduct');if(!sel)return;let old=sel.value;sel.innerHTML='<option value="">Choose a card</option>'+products.filter(p=>Number(p.qty)>0).map(p=>`<option value="${esc(p.id)}">${esc(p.brand)} — ${esc(p.name)} (Stock: ${fmt(p.qty)})</option>`).join('');if([...sel.options].some(o=>o.value===old))sel.value=old;let opts=document.getElementById('customerOptions');opts.innerHTML=customers.map(c=>`<option value="${esc(c.name)}">`).join('');saleProductInfo()}
+function saleProductInfo(){let p=products.find(x=>String(x.id)===document.getElementById('saleProduct').value),el=document.getElementById('saleProductInfo');if(!p){el.textContent='Select a card to see price and stock.';document.getElementById('saleTotalPreview').textContent='';return}let cur=document.getElementById('saleCurrency').value,rate=Number(document.getElementById('saleRate').value)||DEFAULT_RATE,unit=cur==='LBP'?productSellUSD(p)*rate:productSellUSD(p),qty=Math.max(0,Number(document.getElementById('saleQty').value)||0);el.textContent='Available: '+p.qty+' | Unit price: '+fmt(unit)+' '+cur+' | Profit per unit: '+money(productSellUSD(p)-productBuyUSD(p));document.getElementById('saleTotalPreview').textContent='Estimated total: '+fmt(unit*qty)+' '+cur}
+function completeSale(){let p=products.find(x=>String(x.id)===document.getElementById('saleProduct').value),qty=Number(document.getElementById('saleQty').value);if(!p){alert('Please select a card.');return}if(!Number.isInteger(qty)||qty<1||qty>Number(p.qty)){alert('Quantity must be within available stock.');return}
+let sc=document.getElementById('saleCurrency').value,sr=sc==='LBP'?(Number(document.getElementById('saleRate').value)||DEFAULT_RATE):1,unitUSD=productSellUSD(p),totalUSD=unitUSD*qty,totalOriginal=sc==='LBP'?totalUSD*sr:totalUSD,type=document.getElementById('paymentType').value,customer=document.getElementById('saleCustomer').value.trim()||'Cash Customer',rc=document.getElementById('receivedCurrency').value,rr=rc==='LBP'?(Number(document.getElementById('receivedRate').value)||DEFAULT_RATE):1;
+let paidOriginal=type==='Credit'?0:Number(document.getElementById('saleReceived').value||0);if(type==='Cash'&&(!paidOriginal||paidOriginal<=0))paidOriginal=rc===sc?totalOriginal:(rc==='LBP'?totalUSD*rr:totalUSD);let receivedUSD=usdValue(paidOriginal,rc,rr);if(type==='Cash')receivedUSD=totalUSD;if(!Number.isFinite(receivedUSD)||receivedUSD<0||receivedUSD>totalUSD+.01){alert('Received amount cannot exceed sale total.');return}if(type==='Cash'&&receivedUSD<totalUSD-.01){alert('For partial payment, choose Partial Payment.');return}
+let now=new Date(),debtUSD=Math.max(0,totalUSD-receivedUSD),sale={id:Date.now(),product:p.name,brand:p.brand,qty,unitPrice:unitUSD,unitPriceOriginal:Number(p.sell)||0,saleCurrency:sc,saleRate:sr,totalOriginal,totalUSD,received:paidOriginal,currency:rc,rate:rr,receivedUSD,debtUSD,customer,paymentType:type,profit:(unitUSD-productBuyUSD(p))*qty,timestamp:now.toISOString(),dayKey:localDayKey(now),monthKey:localMonthKey(now),date:now.toLocaleString(),payments:receivedUSD>0?[{amountUSD:receivedUSD,amountOriginal:paidOriginal,currency:rc,rate:rr,date:now.toISOString()}]:[]};
+p.qty-=qty;sales.unshift(sale);saveData();document.getElementById('saleQty').value=1;document.getElementById('saleCustomer').value='';document.getElementById('saleReceived').value='';document.getElementById('paymentType').value='Cash';paymentTypeInfo();populateSaleProducts();updateDashboard();renderHistory();alert('Sale completed.');show('history')}
+function addCustomer(){let name=document.getElementById('customerName').value.trim(),phone=document.getElementById('customerPhone').value.trim();if(!name){alert('Enter customer name.');return}let c=customers.find(x=>x.name.toLowerCase()===name.toLowerCase());if(c)c.phone=phone||c.phone||'';else customers.push({id:Date.now(),name,phone});document.getElementById('customerName').value='';document.getElementById('customerPhone').value='';saveData();renderCustomers();populateSaleProducts()}
+function renderCustomers(){let el=document.getElementById('customerList');el.innerHTML=customers.map(c=>{let debt=sales.filter(s=>(s.customer||'').toLowerCase()===c.name.toLowerCase()).reduce((a,s)=>a+(Number(s.debtUSD)||0),0);return `<div class="product"><h3>${esc(c.name)}</h3><p>Phone: ${esc(c.phone||'—')}</p><p>Outstanding debt: <b class="${debt>.01?'bad':'good'}">${money(debt)}</b></p><div class="actions"><button onclick="recordCustomerPayment('${esc(c.name).replace(/'/g,"\\'")}')">Record Payment</button><button class="danger" onclick="deleteCustomer('${esc(c.id)}')">Delete</button></div></div>`}).join('')||'<p class="muted">No customers added.</p>'}
+function deleteCustomer(id){if(!confirm('Delete this customer from the list? Sales history remains.'))return;customers=customers.filter(c=>String(c.id)!==String(id));saveData();renderCustomers();populateSaleProducts()}
+function recordCustomerPayment(name){let open=sales.filter(s=>(s.customer||'').toLowerCase()===name.toLowerCase()&&Number(s.debtUSD)>.01),balance=open.reduce((a,s)=>a+Number(s.debtUSD),0);if(!open.length){alert('No outstanding debt.');return}let amount=Number(prompt('Outstanding balance: '+money(balance)+'\nEnter amount received:',''));if(!Number.isFinite(amount)||amount<=0)return;let currency=(prompt('Payment currency: USD or LBP','USD')||'').toUpperCase();if(!['USD','LBP'].includes(currency)){alert('Currency must be USD or LBP.');return}let rate=currency==='LBP'?Number(prompt('USD exchange rate in LBP:',String(DEFAULT_RATE))):1;if(currency==='LBP'&&(!Number.isFinite(rate)||rate<=0)){alert('Invalid rate.');return}let amountUSD=usdValue(amount,currency,rate);if(amountUSD>balance+.01){alert('Payment exceeds outstanding debt.');return}
+let remaining=amountUSD;open.sort((a,b)=>new Date(a.timestamp||0)-new Date(b.timestamp||0));for(let s of open){if(remaining<=.001)break;let applied=Math.min(Number(s.debtUSD)||0,remaining);s.debtUSD=Math.max(0,(Number(s.debtUSD)||0)-applied);s.receivedUSD=(Number(s.receivedUSD)||0)+applied;s.payments=Array.isArray(s.payments)?s.payments:[];s.payments.push({amountUSD:applied,amountOriginal:currency==='LBP'?applied*rate:applied,currency,rate,date:new Date().toISOString()});remaining-=applied}
+saveData();renderCustomers();renderHistory();updateDashboard();alert('Payment recorded. Fully paid sales no longer appear as outstanding debt; their history is retained.')}
+function recordSalePayment(id){let s=sales.find(x=>String(x.id)===String(id));if(!s)return;if(!s.customer||s.customer==='Cash Customer'){alert('This sale has no registered customer.');return}recordCustomerPayment(s.customer)}
+function saleCurrencyOf(s){return s.saleCurrency==='LBP'?'LBP':'USD'}function saleOriginalAmount(s){if(s.totalOriginal!=null)return Number(s.totalOriginal)||0;return Number(s.totalUSD??s.receivedUSD??0)||0}
+function salesByCurrency(arr){let lbp=0,usd=0;arr.forEach(s=>{let a=saleOriginalAmount(s);if(saleCurrencyOf(s)==='LBP')lbp+=a;else usd+=a});return{lbp,usd}}
+function salesByCurrencyText(arr){let v=salesByCurrency(arr);return v.lbp.toLocaleString('en-US',{maximumFractionDigits:0})+' LBP | '+v.usd.toFixed(2)+' USD'}
+function saleTotalDisplay(s){return fmt(saleOriginalAmount(s))+' '+saleCurrencyOf(s)}function saleProfit(s){return Number(s.profit)||0}
+function dayOfSale(s){if(s.dayKey)return s.dayKey;let d=new Date(s.timestamp||s.date||0);return isNaN(d)?'':localDayKey(d)}function monthOfSale(s){if(s.monthKey)return s.monthKey;let d=new Date(s.timestamp||s.date||0);return isNaN(d)?'':localMonthKey(d)}
+function amountDisplay(usd,original,currency,rate){if(currency==='LBP')return fmt(original??(Number(usd||0)*(Number(rate)||DEFAULT_RATE)))+' LBP';return (Number(usd)||0).toFixed(2)+' USD'}
+function renderHistory(){let now=new Date(),today=localDayKey(now),month=localMonthKey(now),day=sales.filter(s=>dayOfSale(s)===today),mon=sales.filter(s=>monthOfSale(s)===month);
+document.getElementById('totalSales').textContent=salesByCurrencyText(sales);document.getElementById('totalProfit').textContent=money(sales.reduce((a,s)=>a+saleProfit(s),0));document.getElementById('daySales').textContent=salesByCurrencyText(day);document.getElementById('dayProfit').textContent=money(day.reduce((a,s)=>a+saleProfit(s),0));document.getElementById('monthSales').textContent=salesByCurrencyText(mon);document.getElementById('monthProfit').textContent=money(mon.reduce((a,s)=>a+saleProfit(s),0));
+document.getElementById('historyList').innerHTML=sales.map(s=>{let debt=Number(s.debtUSD)||0,pays=Array.isArray(s.payments)?s.payments:[],receivedText=pays.length?pays.map(p=>amountDisplay(p.amountUSD,p.amountOriginal,p.currency,p.rate)).join(' + '):amountDisplay(s.receivedUSD,s.received,s.currency,s.rate);return `<div class="product"><h3>${esc(s.brand||'')} — ${esc(s.product||'')}</h3><p>${esc(s.date||new Date(s.timestamp||0).toLocaleString())}</p><p>Customer: ${esc(s.customer||'Cash Customer')} | Quantity: ${fmt(s.qty)}</p><p>Sale Total: <b>${saleTotalDisplay(s)}</b> | Profit: <b class="good">${money(saleProfit(s))}</b></p><p>Received: ${receivedText} | Remaining debt: <b class="${debt>.01?'bad':'good'}">${money(debt)}</b></p><p class="${debt>.01?'bad':'good'}"><b>${debt>.01?'PAYMENT DUE':'PAID — DEBT SETTLED'}</b></p>${pays.length?'<b>Payment history</b>'+pays.map(p=>`<p class="muted">${amountDisplay(p.amountUSD,p.amountOriginal,p.currency,p.rate)} received — ${esc(p.date?new Date(p.date).toLocaleString():'Date unavailable')}</p>`).join(''):''}${debt>.01?`<button onclick="recordSalePayment('${esc(s.id)}')">Record Payment</button>`:''}</div>`}).join('')||'<p class="muted">No sales recorded.</p>'}
+function todayUnpaid(){let k=localDayKey(new Date());return sales.filter(s=>dayOfSale(s)===k&&Number(s.debtUSD)>.01)}
+function renderOverdue(){let due=todayUnpaid(),html=due.length?'<div class="notice"><h3>🔔 Unpaid cards sold today</h3>'+due.map(s=>`<p><b>${esc(s.customer||'Cash Customer')}</b> — ${esc(s.brand||'')} ${esc(s.product||'')} — Balance: ${money(s.debtUSD)}</p>`).join('')+'<p>'+due.length+' unpaid sale(s) today.</p></div>':'';let old=sales.filter(s=>Number(s.debtUSD)>.01&&dayOfSale(s)!==localDayKey(new Date())&&(s.customer||'Cash Customer')!=='Cash Customer'&&Date.now()-new Date(s.timestamp||0).getTime()>=30*86400000);if(old.length)html+='<div class="notice"><h3>Overdue Customer Balances (30+ days)</h3>'+old.map(s=>`<p>${esc(s.customer)} — ${money(s.debtUSD)}</p>`).join('')+'</div>';document.getElementById('homeOverdue').innerHTML=html}
+function updateDashboard(){let q=products.reduce((a,p)=>a+(Number(p.qty)||0),0),v=products.reduce((a,p)=>a+productBuyUSD(p)*(Number(p.qty)||0),0);document.getElementById('count').textContent=products.length;document.getElementById('quantity').textContent=fmt(q);document.getElementById('cost').textContent=money(v);document.getElementById('salesCount').textContent=sales.length;let day=sales.filter(s=>dayOfSale(s)===localDayKey(new Date()));document.getElementById('homeTodaySales').textContent=salesByCurrencyText(day);document.getElementById('homeTodayProfit').textContent=money(day.reduce((a,s)=>a+saleProfit(s),0));document.getElementById('homeTodayReceived').textContent=money(day.reduce((a,s)=>a+(Number(s.receivedUSD)||0),0));document.getElementById('homeTodayDebt').textContent=money(day.reduce((a,s)=>a+(Number(s.debtUSD)||0),0));renderOverdue()}
+function rechargeTypeInfo(){let t=document.getElementById('rechargeType').value;document.getElementById('rechargeAmountLabel').textContent=t==='USD'?'Dollar Amount ($)':'Number of Days';document.getElementById('rechargeAmount').placeholder=t==='USD'?'Enter dollars':'Enter days';document.getElementById('rechargeAmount').step=t==='USD'?'0.01':'1';document.getElementById('rechargeHelp').textContent=t==='USD'?'Dollar recharge is recorded in USD only.':'Days-only recharge: no dollar value or currency is added.'}
+function saveRecharge(){let customer=document.getElementById('rechargeCustomer').value.trim(),type=document.getElementById('rechargeType').value,amount=Number(document.getElementById('rechargeAmount').value);if(!customer){alert('Enter customer name.');return}if(!Number.isFinite(amount)||amount<=0||(type==='DAYS'&&!Number.isInteger(amount))){alert(type==='DAYS'?'Enter a whole number of days.':'Enter a valid dollar amount.');return}let now=new Date();recharges.unshift({id:Date.now(),customer,type,amount,timestamp:now.toISOString(),date:now.toLocaleString(),dayKey:localDayKey(now)});if(!customers.some(c=>c.name.toLowerCase()===customer.toLowerCase()))customers.push({id:Date.now()+1,name:customer,phone:''});saveData();document.getElementById('rechargeCustomer').value='';document.getElementById('rechargeAmount').value='';renderRechargeHistory('rechargeHistory');renderRechargeHistory('historyRecharges');populateSaleProducts();alert('Recharge saved successfully.')}
+function renderRechargeHistory(target){let el=document.getElementById(target);if(!el)return;el.innerHTML=recharges.map(r=>`<div class="product"><h3>${esc(r.customer)}</h3><p>${esc(r.date||new Date(r.timestamp).toLocaleString())}</p><p>Recharge: <b>${r.type==='USD'?'$'+Number(r.amount).toFixed(2):fmt(r.amount)+' days'}</b></p><span class="muted">${r.type==='USD'?'USD only':'Days only — no dollar amount'}</span></div>`).join('')||'<p class="muted">No recharges recorded.</p>'}
+function backupData(){let data={app:'AlfaTouchPro 2',version:3,createdAt:new Date().toISOString(),products,sales,customers,recharges};let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='AlfaTouchPro2-backup-'+localDayKey(new Date())+'.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url)}
+function restoreBackup(e){let f=e.target.files?.[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!d||!Array.isArray(d.products)||!Array.isArray(d.sales)||!Array.isArray(d.customers))throw Error();if(!confirm('Restore this backup? Current app data will be replaced. Download a backup first.'))return;products=d.products;sales=d.sales;customers=d.customers;recharges=Array.isArray(d.recharges)?d.recharges:[];saveData();render();renderHistory();renderCustomers();populateSaleProducts();renderRechargeHistory('historyRecharges');alert('Backup restored.')}catch(x){alert('Invalid AlfaTouchPro backup file.')}finally{e.target.value=''}};r.readAsText(f)}
+Object.assign(window,{show,backupData,restoreBackup,render,purchaseCurrencyInfo,sellingCurrencyInfo,saveProduct,resetForm,saleProductInfo,saleCurrencyInfo,paymentTypeInfo,completeSale,addCustomer,editProduct,deleteProduct,recordCustomerPayment,recordSalePayment,addStock,deleteCustomer,rechargeTypeInfo,saveRecharge});
+function init(){seedCardCatalog();purchaseCurrencyInfo();sellingCurrencyInfo();saleCurrencyInfo();paymentTypeInfo();rechargeTypeInfo();render();renderHistory();renderCustomers();populateSaleProducts();renderRechargeHistory('rechargeHistory');renderRechargeHistory('historyRecharges')}
+document.getElementById('saleQty').addEventListener('input',saleProductInfo);document.getElementById('saleRate').addEventListener('input',saleProductInfo);init();
+</script></body></html>
