@@ -26,7 +26,7 @@ jobs:
 
       - name: Restore stable Android signing key
         env:
-          KEYSTORE_BASE64: ${{ secrets.ANDROID_DEBUG_KEYSTORE_BASE64 }}
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_DEBUG_KEYTORE_BASE64 }}
         run: |
           if [ -z "$KEYSTORE_BASE64" ]; then
             echo "Missing stable signing key secret"
